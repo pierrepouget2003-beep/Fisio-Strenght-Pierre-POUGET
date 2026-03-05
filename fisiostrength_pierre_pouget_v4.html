@@ -1,0 +1,2712 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FisioStrength AI — Pierre POUGET</title>
+  <style>
+    :root{
+      --bg:#f6f8fb;
+      --card:#ffffff;
+      --stroke:rgba(15,23,42,.12);
+      --text:#0f172a;
+      --muted:#475569;
+      --muted2:#64748b;
+      --accent:#0ea5e9;
+      --accent2:#14b8a6;
+      --warn:#ef4444;
+      --ok:#16a34a;
+      --shadow: 0 18px 55px rgba(2,6,23,.10);
+      --shadow2: 0 10px 25px rgba(2,6,23,.08);
+      --radius: 16px;
+      --radius2: 12px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: var(--sans);
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 80% -10%, rgba(14,165,233,.18), transparent 60%),
+        radial-gradient(900px 500px at 10% 0%, rgba(20,184,166,.14), transparent 60%),
+        var(--bg);
+    }
+    a{ color: inherit; }
+    .wrap{ max-width: 1180px; margin: 0 auto; padding: 18px 16px 44px; }
+    header{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px;
+      padding: 10px 12px;
+      border: 1px solid var(--stroke);
+      background: rgba(255,255,255,.75);
+      backdrop-filter: blur(10px);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow2);
+      position: sticky;
+      top: 10px;
+      z-index: 50;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      min-width: 240px;
+    }
+    .logo{
+      width:42px; height:42px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display:grid; place-items:center;
+      box-shadow: 0 10px 24px rgba(14,165,233,.18);
+      color:white;
+      font-weight: 900;
+      letter-spacing:.2px;
+      user-select:none;
+    }
+    .brand h1{ margin:0; font-size: 16px; line-height:1.1; }
+    .brand .sub{ margin:0; font-size: 12px; color: var(--muted); }
+    .owner{
+      display:flex; align-items:center; gap:12px; flex-wrap:wrap; justify-content:flex-end;
+    }
+    .owner .name{
+      font-weight: 900;
+      letter-spacing:.4px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--stroke);
+      background: rgba(255,255,255,.9);
+    }
+    .lang{
+      display:flex; gap:8px;
+      padding: 6px;
+      border-radius: 999px;
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.9);
+    }
+    .lang button{
+      border:1px solid transparent;
+      background: transparent;
+      cursor:pointer;
+      border-radius: 999px;
+      padding: 6px 9px;
+      font-size: 16px;
+      line-height:1;
+      transition: .15s;
+    }
+    .lang button:hover{ transform: translateY(-1px); border-color: rgba(14,165,233,.25); }
+    .lang button.active{
+      background: rgba(14,165,233,.12);
+      border-color: rgba(14,165,233,.35);
+    }
+
+    .tabs{
+      display:flex; gap:10px; flex-wrap: wrap;
+      margin-top: 14px;
+    }
+    .tab{
+      cursor:pointer;
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.7);
+      padding: 10px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+      color: var(--muted);
+      transition:.15s;
+      user-select:none;
+    }
+    .tab:hover{ transform: translateY(-1px); }
+    .tab.active{
+      color: #062236;
+      border-color: rgba(14,165,233,.35);
+      background: linear-gradient(135deg, rgba(14,165,233,.18), rgba(20,184,166,.12));
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    @media (max-width: 980px){
+      .grid{ grid-template-columns: 1fr; }
+      header{ position: static; }
+      .brand{ min-width: unset; }
+    }
+
+    .card{
+      background: var(--card);
+      border:1px solid var(--stroke);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow2);
+      padding: 14px;
+    }
+    .card h2{
+      margin:0 0 8px;
+      font-size: 14px;
+      letter-spacing:.2px;
+    }
+    .hint{
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+      margin-top: 4px;
+    }
+    .mini{
+      font-size: 12px;
+      color: var(--muted2);
+    }
+
+    .form{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .form .full{ grid-column: 1 / -1; }
+    label{
+      display:block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+    input, select, textarea{
+      width: 100%;
+      padding: 10px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--stroke);
+      background: rgba(255,255,255,.9);
+      color: var(--text);
+      outline:none;
+      font-size: 14px;
+    }
+    textarea{ min-height: 74px; resize: vertical; }
+    input:focus, select:focus, textarea:focus{
+      border-color: rgba(14,165,233,.45);
+      box-shadow: 0 0 0 4px rgba(14,165,233,.12);
+    }
+
+    .row{
+      display:flex; gap:10px; align-items:center; flex-wrap: wrap;
+    }
+    .btn{
+      border: 1px solid rgba(14,165,233,.25);
+      background: linear-gradient(135deg, rgba(14,165,233,.16), rgba(20,184,166,.10));
+      color: #062236;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-weight: 900;
+      cursor:pointer;
+      transition:.15s;
+    }
+    .btn:hover{ transform: translateY(-1px); }
+    .btn.secondary{
+      background: rgba(15,23,42,.04);
+      border-color: var(--stroke);
+      color: var(--text);
+      font-weight: 800;
+    }
+    .btn.danger{
+      background: rgba(239,68,68,.08);
+      border-color: rgba(239,68,68,.25);
+      color: #7f1d1d;
+    }
+    .btn:disabled{
+      opacity: .55;
+      cursor:not-allowed;
+      transform:none;
+    }
+
+    .results{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    @media (max-width: 980px){
+      .results{ grid-template-columns: 1fr; }
+    }
+    .big{
+      font-size: 34px;
+      font-weight: 950;
+      letter-spacing: -0.6px;
+      margin: 2px 0 6px;
+    }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border:1px solid var(--stroke);
+      background: rgba(15,23,42,.03);
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 800;
+    }
+    .kv{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .kv .item{
+      border: 1px dashed rgba(15,23,42,.12);
+      border-radius: 12px;
+      padding: 10px;
+      background: rgba(15,23,42,.02);
+    }
+    .kv .k{ font-size: 12px; color: var(--muted); font-weight:800; }
+    .kv .v{ font-size: 14px; font-weight: 900; margin-top: 4px; }
+
+    .alert{
+      border-radius: 14px;
+      padding: 10px 12px;
+      border: 1px solid var(--stroke);
+      background: rgba(15,23,42,.02);
+      margin-top: 10px;
+      font-size: 13px;
+      line-height: 1.35;
+    }
+    .alert.ok{ border-color: rgba(22,163,74,.25); background: rgba(22,163,74,.08); }
+    .alert.warn{ border-color: rgba(239,68,68,.25); background: rgba(239,68,68,.08); }
+    .alert.note{ border-color: rgba(14,165,233,.25); background: rgba(14,165,233,.08); }
+
+    details{
+      border: 1px solid var(--stroke);
+      border-radius: 14px;
+      background: rgba(255,255,255,.7);
+      padding: 10px 12px;
+      margin-top: 10px;
+    }
+    details summary{
+      cursor:pointer;
+      font-weight: 900;
+      color: var(--text);
+      outline:none;
+    }
+
+    /* Timer */
+    .timer{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      align-items:center;
+      margin-top: 10px;
+    }
+    .clock{
+      font-family: var(--mono);
+      font-size: 34px;
+      font-weight: 950;
+      text-align:center;
+      padding: 16px 12px;
+      border-radius: 16px;
+      border: 1px solid var(--stroke);
+      background: rgba(15,23,42,.02);
+    }
+    .timer .controls{ display:flex; gap:10px; flex-wrap: wrap; }
+    .presets{ display:flex; gap:8px; flex-wrap: wrap; margin-top: 8px; }
+    .chip{
+      border:1px solid var(--stroke);
+      background: rgba(15,23,42,.02);
+      padding: 8px 10px;
+      border-radius: 999px;
+      cursor:pointer;
+      font-weight: 800;
+      color: var(--muted);
+      transition:.15s;
+      user-select:none;
+    }
+    .chip:hover{ transform: translateY(-1px); border-color: rgba(14,165,233,.35); }
+    .chip.active{ background: rgba(14,165,233,.12); border-color: rgba(14,165,233,.35); color:#062236; }
+
+    /* Table */
+    table{
+      width:100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 10px;
+      overflow:hidden;
+      border-radius: 12px;
+      border: 1px solid var(--stroke);
+    }
+    th, td{
+      padding: 10px 10px;
+      border-bottom: 1px solid rgba(15,23,42,.08);
+      vertical-align: top;
+    }
+    th{
+      background: rgba(15,23,42,.03);
+      text-align:left;
+      color: var(--muted);
+      font-weight: 900;
+      font-size: 12px;
+      letter-spacing:.15px;
+    }
+    tr:last-child td{ border-bottom:none; }
+    .actions{
+      display:flex; gap:8px; flex-wrap: wrap;
+    }
+    .iconBtn{
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.8);
+      cursor:pointer;
+      border-radius: 10px;
+      padding: 6px 9px;
+      font-weight: 900;
+      color: var(--muted);
+      transition:.15s;
+    }
+    .iconBtn:hover{ transform: translateY(-1px); }
+    .chart{
+      width: 100%;
+      height: 180px;
+      border: 1px solid var(--stroke);
+      border-radius: 12px;
+      background: rgba(15,23,42,.02);
+      margin-top: 12px;
+      overflow:hidden;
+    }
+
+    /* Library */
+    .libTop{
+      display:flex; gap:10px; align-items:center; flex-wrap:wrap;
+      margin-top: 10px;
+    }
+    .patternGrid{
+      display:grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+    @media (max-width: 980px){
+      .patternGrid{ grid-template-columns: 1fr; }
+    }
+    .patternCard{
+      border:1px solid var(--stroke);
+      border-radius: 16px;
+      padding: 12px;
+      background: rgba(255,255,255,.85);
+      box-shadow: var(--shadow2);
+    }
+    .patternCard h3{
+      margin:0;
+      font-size: 14px;
+      letter-spacing:.2px;
+    }
+    .patternCard .desc{
+      margin: 6px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+      line-height:1.35;
+    }
+    .exList{ margin-top: 10px; display:flex; flex-direction: column; gap:8px; }
+    .ex{
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      padding: 9px 10px;
+      border-radius: 12px;
+      border:1px solid rgba(15,23,42,.10);
+      background: rgba(15,23,42,.02);
+    }
+    .ex .left{
+      display:flex; flex-direction:column; gap:2px;
+      min-width: 0;
+    }
+    .ex .name{
+      font-weight: 900;
+      font-size: 13px;
+      white-space: nowrap;
+      overflow:hidden;
+      text-overflow: ellipsis;
+    }
+    .ex .tags{
+      font-size: 11px;
+      color: var(--muted2);
+      white-space: nowrap;
+      overflow:hidden;
+      text-overflow: ellipsis;
+    }
+    .ex a.video{
+      text-decoration:none;
+      border:1px solid rgba(14,165,233,.25);
+      background: rgba(14,165,233,.10);
+      padding: 6px 9px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 12px;
+      color:#062236;
+      flex-shrink:0;
+      transition:.15s;
+    }
+    .ex a.video:hover{ transform: translateY(-1px); }
+
+    /* Modal report */
+    .modalBack{
+      position: fixed; inset:0;
+      background: rgba(2,6,23,.55);
+      display:none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+    }
+    .modal{
+      width: min(900px, 100%);
+      background: white;
+      border-radius: 18px;
+      border: 1px solid rgba(15,23,42,.15);
+      box-shadow: 0 40px 120px rgba(0,0,0,.35);
+      overflow:hidden;
+    }
+    .modalHeader{
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      padding: 14px 14px;
+      border-bottom: 1px solid rgba(15,23,42,.10);
+      background: linear-gradient(135deg, rgba(14,165,233,.12), rgba(20,184,166,.10));
+    }
+    .modalHeader h3{
+      margin:0;
+      font-size: 14px;
+      letter-spacing:.2px;
+    }
+    .modalBody{
+      padding: 14px;
+    }
+    .reportControls{
+      display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+      margin-bottom: 12px;
+    }
+    .reportArea{
+      border: 1px solid rgba(15,23,42,.10);
+      border-radius: 14px;
+      padding: 14px;
+      background: white;
+    }
+    .reportArea h4{
+      margin:0 0 8px;
+      font-size: 15px;
+    }
+    .reportArea .meta{
+      display:flex; gap:10px; flex-wrap:wrap;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .reportArea .section{
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(15,23,42,.14);
+    }
+    .reportArea ul{
+      margin: 8px 0 0 18px;
+      padding:0;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    /* Print styles: print ONLY the report area */
+    @media print{
+      body{ background: white; }
+      header, .tabs, .wrap > .grid, .wrap > .card, .wrap > .tabs, .wrap > .grid, .modalHeader, .reportControls { display:none !important; }
+      .modalBack{ display:block !important; position: static; background: transparent; padding:0; }
+      .modal{ box-shadow:none; border:none; width: 100%; }
+      .modalBody{ padding:0; }
+      .reportArea{ border:none; border-radius:0; padding:0; }
+      a:after{ content:""; }
+    }
+
+    .hidden{ display:none !important; }
+    footer{
+      margin-top: 16px;
+      color: var(--muted2);
+      font-size: 12px;
+      text-align:center;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-label="FisioStrength AI">FS</div>
+        <div>
+          <h1 data-i18n="siteName">FisioStrength AI</h1>
+          <p class="sub" data-i18n="tagline">Outil clinique : force, charges, compte‑rendu.</p>
+        </div>
+      </div>
+
+      <div class="owner">
+        <div class="name">Pierre POUGET</div>
+        <div class="lang" aria-label="Language selector">
+          <button class="active" data-lang="fr" title="Français" aria-label="Français">🇫🇷</button>
+          <button data-lang="es" title="Español" aria-label="Español">🇪🇸</button>
+          <button data-lang="en" title="English" aria-label="English">🇬🇧</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="tabs">
+      <div class="tab active" data-tab="tool" data-i18n="tabTool">Outil</div>
+      <div class="tab" data-tab="patients" data-i18n="tabPatients">Patients</div>
+      <div class="tab" data-tab="library" data-i18n="tabLibrary">Bibliothèque</div>
+      <div class="tab" data-tab="sources" data-i18n="tabSources">Sources</div>
+    </div>
+
+    <!-- TOOL TAB -->
+    <section id="tab-tool">
+      <div class="grid">
+        <div class="card">
+          <h2 data-i18n="inputTitle">Entrées (30 secondes)</h2>
+          <div class="hint" data-i18n="inputHint">
+            Saisis une charge et le nombre de répétitions réalisées. Le reste est optionnel.
+          </div>
+
+          <div class="form">
+            <div>
+              <label for="exName"><span data-i18n="fieldExercise">Exercice</span> <span class="mini" data-i18n="optional">(facultatif)</span></label>
+              <input id="exName" type="text" data-i18n-placeholder="phExercise" placeholder="Ex: presse, squat, leg extension"/>
+            </div>
+
+            <div>
+              <label for="profile"><span data-i18n="fieldProfile">Profil / Pathologie</span></label>
+              <select id="profile"></select>
+            </div>
+
+            <div>
+              <label for="loadKg"><span data-i18n="fieldLoad">Charge utilisée</span> (kg) *</label>
+              <input id="loadKg" type="number" min="0" step="0.5" data-i18n-placeholder="phLoad" placeholder="Ex: 60"/>
+            </div>
+
+            <div>
+              <label for="reps"><span data-i18n="fieldReps">Répétitions</span> *</label>
+              <input id="reps" type="number" min="1" step="1" data-i18n-placeholder="phReps" placeholder="Ex: 8"/>
+            </div>
+
+            <div>
+              <label for="goal"><span data-i18n="fieldGoal">Objectif</span></label>
+              <select id="goal"></select>
+            </div>
+
+            <div>
+              <label for="pain"><span data-i18n="fieldPain">Douleur (0–10)</span> <span class="mini" data-i18n="optional">(facultatif)</span></label>
+              <input id="pain" type="number" min="0" max="10" step="1" data-i18n-placeholder="phPain" placeholder="0–10"/>
+            </div>
+
+            <div>
+              <label for="rpe"><span data-i18n="fieldRpe">RPE (1–10)</span> <span class="mini" data-i18n="optional">(facultatif)</span></label>
+              <input id="rpe" type="number" min="1" max="10" step="1" data-i18n-placeholder="phRpe" placeholder="Ex: 8"/>
+            </div>
+
+            <div>
+              <label for="notes"><span data-i18n="fieldNotes">Note clinique</span> <span class="mini" data-i18n="optional">(facultatif)</span></label>
+              <input id="notes" type="text" data-i18n-placeholder="phNotes" placeholder="Ex: douleur antérieure, appréhension, consignes..."/>
+            </div>
+
+            <div class="full row">
+              <button class="btn" id="btnCalc" data-i18n="btnCalc">Calculer</button>
+              <button class="btn secondary" id="btnReset" data-i18n="btnReset" type="button">Réinitialiser</button>
+              <span class="mini" id="lastSaved"></span>
+            </div>
+          </div>
+
+          <details>
+            <summary><span data-i18n="advTitle">Options avancées</span> <span class="mini" data-i18n="advOptional">(facultatif)</span></summary>
+            <div class="form" style="margin-top:10px;">
+              <div>
+                <label for="strategy"><span data-i18n="fieldStrategy">Stratégie e1RM</span></label>
+                <select id="strategy">
+                  <option value="avg" data-i18n="strategyAvg">Moyenne (recommandée)</option>
+                  <option value="min" data-i18n="strategyMin">Conservatrice (min)</option>
+                  <option value="max" data-i18n="strategyMax">Agressive (max)</option>
+                </select>
+              </div>
+              <div>
+                <label for="roundTo"><span data-i18n="fieldRound">Arrondi charges</span></label>
+                <select id="roundTo">
+                  <option value="0.5">0,5 kg</option>
+                  <option value="1">1 kg</option>
+                  <option value="2.5">2,5 kg</option>
+                  <option value="5">5 kg</option>
+                </select>
+              </div>
+
+              <div class="full">
+                <div class="hint" data-i18n="advHint">
+                  Astuce : la prédiction de 1RM est généralement plus fiable entre 2 et 10 répétitions.
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div class="card">
+          <h2 data-i18n="resultsTitle">Résultats</h2>
+          <div id="resEmpty" class="hint" data-i18n="resEmpty">
+            Fais un calcul pour afficher l’estimation du 1RM et la prescription.
+          </div>
+
+          <div id="resBlock" class="hidden">
+            <div class="pill" id="resSubtitle"></div>
+
+            <div class="big" id="res1rm">—</div>
+            <div class="mini" id="res1rmSub"></div>
+
+            <div class="results">
+              <div>
+                <h2 data-i18n="prescriptionTitle" style="margin-top:6px;">Prescription</h2>
+
+                <div class="kv">
+                  <div class="item">
+                    <div class="k" data-i18n="kLoadRange">Charge cible</div>
+                    <div class="v" id="rxLoad">—</div>
+                    <div class="mini" id="rxPercent">—</div>
+                  </div>
+                  <div class="item">
+                    <div class="k" data-i18n="kSetsReps">Séries × reps</div>
+                    <div class="v" id="rxSR">—</div>
+                    <div class="mini" id="rxTempo">—</div>
+                  </div>
+                  <div class="item">
+                    <div class="k" data-i18n="kRest">Repos</div>
+                    <div class="v" id="rxRest">—</div>
+                    <div class="mini" id="rxRestHint">—</div>
+                  </div>
+                  <div class="item">
+                    <div class="k" data-i18n="kProgression">Progression</div>
+                    <div class="v" id="rxProg">—</div>
+                    <div class="mini" id="rxProgHint">—</div>
+                  </div>
+                </div>
+
+                <div id="clinicalBox" class="alert note"></div>
+
+                <div class="row" style="margin-top:10px;">
+                  <button class="btn" id="btnAddLog" data-i18n="btnAddLog">Ajouter au journal</button>
+                  <button class="btn secondary" id="btnReport" data-i18n="btnReport">Compte‑rendu</button>
+                  <button class="btn secondary" id="btnCopy" data-i18n="btnCopy">Copier</button>
+                </div>
+
+                <div class="hint" id="microDisclaimer"></div>
+              </div>
+
+              <div>
+                <h2 data-i18n="timerTitle" style="margin-top:6px;">Timer</h2>
+                <div class="hint" data-i18n="timerHint">Repos recommandé pré-rempli selon l’objectif.</div>
+
+                <div class="timer">
+                  <div class="clock" id="clock">01:30</div>
+                  <div class="controls">
+                    <button class="btn" id="btnStart" data-i18n="timerStart">Start</button>
+                    <button class="btn secondary" id="btnPause" data-i18n="timerPause">Pause</button>
+                    <button class="btn secondary" id="btnResetTimer" data-i18n="timerReset">Reset</button>
+                  </div>
+                </div>
+
+                <div class="presets" id="presetRow">
+                  <div class="chip" data-seconds="30">0:30</div>
+                  <div class="chip" data-seconds="60">1:00</div>
+                  <div class="chip active" data-seconds="90">1:30</div>
+                  <div class="chip" data-seconds="120">2:00</div>
+                  <div class="chip" data-seconds="180">3:00</div>
+                </div>
+
+                <div class="alert" id="timerRec"></div>
+              </div>
+            </div>
+
+            <details>
+              <summary data-i18n="formulaTitle">Détails des formules (e1RM)</summary>
+              <div class="mini" style="margin-top:8px;" id="formulaDetails">—</div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PATIENTS TAB -->
+    <section id="tab-patients" class="hidden">
+      <div class="grid">
+        <div class="card">
+          <h2 data-i18n="logTitle">Journal patient</h2>
+          <div class="hint" data-i18n="logHint">
+            Ajoute des entrées depuis l’onglet Outil. Clique sur une ligne pour recharger le calcul.
+          </div>
+
+          <div class="row" style="margin-top:10px;">
+            <button class="btn secondary" id="btnExport" data-i18n="btnExport">Exporter CSV</button>
+            <button class="btn danger" id="btnClear" data-i18n="btnClear">Vider le journal</button>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="thDate">Date</th>
+                <th data-i18n="thExercise">Exercice</th>
+                <th data-i18n="thGoal">Objectif</th>
+                <th data-i18n="thLoadReps">Charge × reps</th>
+                <th data-i18n="thE1RM">e1RM</th>
+                <th data-i18n="thActions">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="logBody"></tbody>
+          </table>
+
+          <div class="chart" id="chart"></div>
+          <div class="mini" id="chartNote"></div>
+        </div>
+
+        <div class="card">
+          <h2 data-i18n="patientTipsTitle">Aide rapide (clinique)</h2>
+          <div id="patientTips" class="hint"></div>
+
+          <details>
+            <summary data-i18n="privacyTitle">Confidentialité</summary>
+            <div class="hint" data-i18n="privacyText" style="margin-top:8px;">
+              Les données sont stockées localement dans ton navigateur (localStorage). Rien n’est envoyé sur internet.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIBRARY TAB -->
+    <section id="tab-library" class="hidden">
+      <div class="card">
+        <h2 data-i18n="libraryTitle">Bibliothèque de mouvements</h2>
+        <div class="hint" data-i18n="libraryHint">
+          10 idées par pattern. Clique sur “Vidéo” pour ouvrir une démonstration.
+        </div>
+
+        <div class="libTop">
+          <div style="min-width:240px; flex: 1;">
+            <label for="libSearch"><span data-i18n="libSearch">Recherche</span></label>
+            <input id="libSearch" type="text" data-i18n-placeholder="phLibSearch" placeholder="Ex: squat, pallof, excentrique..."/>
+          </div>
+          <div style="min-width:240px; flex: 1;">
+            <label for="libFilter"><span data-i18n="libFilter">Filtrer par pattern</span></label>
+            <select id="libFilter"></select>
+          </div>
+          <div class="mini" id="libCount"></div>
+        </div>
+
+        <div class="patternGrid" id="patternGrid"></div>
+      </div>
+    </section>
+
+    <!-- SOURCES TAB -->
+    <section id="tab-sources" class="hidden">
+      <div class="card">
+        <h2 data-i18n="sourcesTitle">Sources scientifiques</h2>
+        <div class="hint" data-i18n="sourcesHint">
+          Les calculs (e1RM) et les prescriptions (zones, repos, progressions) s’appuient sur des équations publiées, des revues systématiques et des recommandations de sociétés savantes.
+        </div>
+
+        <details open>
+          <summary data-i18n="bibTitle">Bibliographie</summary>
+          <ol class="mini" style="margin-top:10px; line-height:1.45;" id="bibList"></ol>
+          <div class="hint" data-i18n="bibDisclaimer" style="margin-top:10px;">
+            Remarque : les équations de prédiction du 1RM restent des estimations (précision variable selon l’exercice, le niveau, la technique, et le nombre de répétitions).
+          </div>
+        </details>
+
+        <details>
+          <summary data-i18n="methodTitle">Méthode dans l’outil</summary>
+          <div class="hint" data-i18n="methodText" style="margin-top:8px;">
+            L’outil calcule 3 estimations de 1RM à partir d’une série submaximale, puis propose une zone de charge (%1RM) et un format séries×répétitions cohérent avec l’objectif choisi.
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <footer>© <span id="year"></span> — FisioStrength AI • Pierre POUGET</footer>
+  </div>
+
+  <!-- REPORT MODAL -->
+  <div class="modalBack" id="modalBack" role="dialog" aria-modal="true" aria-label="Report modal">
+    <div class="modal">
+      <div class="modalHeader">
+        <h3 data-i18n="reportTitle">Compte‑rendu patient</h3>
+        <div class="row">
+          <button class="btn secondary" id="btnPrint" data-i18n="btnPrint">Imprimer</button>
+          <button class="btn secondary" id="btnCopyText" data-i18n="btnCopyText">Copier (texte)</button>
+          <button class="btn danger" id="btnClose" data-i18n="btnClose">Fermer</button>
+        </div>
+      </div>
+      <div class="modalBody">
+        <div class="reportControls">
+          <div style="flex:1; min-width:260px;">
+            <label for="patientName"><span data-i18n="patientName">Patient</span> <span class="mini" data-i18n="optional">(facultatif)</span></label>
+            <input id="patientName" type="text" data-i18n-placeholder="phPatient" placeholder="Nom / initiales"/>
+          </div>
+          <div style="flex:1; min-width:260px;">
+            <label for="patientId"><span data-i18n="patientId">ID</span> <span class="mini" data-i18n="optional">(facultatif)</span></label>
+            <input id="patientId" type="text" data-i18n-placeholder="phPatientId" placeholder="Ex: 2026-03-04"/>
+          </div>
+        </div>
+
+        <div class="reportArea" id="reportArea"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==========
+    //  I18N
+    // ==========
+    const I18N = {
+      fr: {
+        siteName: "FisioStrength AI",
+        tagline: "Outil clinique : force, charges, compte‑rendu.",
+        tabTool: "Outil",
+        tabPatients: "Patients",
+        tabLibrary: "Bibliothèque",
+        tabSources: "Sources",
+
+        inputTitle: "Entrées (30 secondes)",
+        inputHint: "Saisis une charge et le nombre de répétitions réalisées. Le reste est optionnel.",
+        fieldExercise: "Exercice",
+        fieldProfile: "Profil / Pathologie",
+        fieldLoad: "Charge utilisée",
+        fieldReps: "Répétitions",
+        fieldGoal: "Objectif",
+        fieldPain: "Douleur (0–10)",
+        fieldRpe: "RPE (1–10)",
+        fieldNotes: "Note clinique",
+        optional: "(facultatif)",
+
+        phExercise: "Ex: presse, squat, leg extension",
+        phLoad: "Ex: 60",
+        phReps: "Ex: 8",
+        phPain: "0–10",
+        phRpe: "Ex: 8",
+        phNotes: "Ex: douleur antérieure, appréhension, consignes...",
+
+        btnCalc: "Calculer",
+        btnReset: "Réinitialiser",
+
+        advTitle: "Options avancées",
+        advOptional: "(facultatif)",
+        fieldStrategy: "Stratégie e1RM",
+        strategyAvg: "Moyenne (recommandée)",
+        strategyMin: "Conservatrice (min)",
+        strategyMax: "Agressive (max)",
+        fieldRound: "Arrondi charges",
+        advHint: "Astuce : la prédiction de 1RM est généralement plus fiable entre 2 et 10 répétitions.",
+
+        resultsTitle: "Résultats",
+        resEmpty: "Fais un calcul pour afficher l’estimation du 1RM et la prescription.",
+        prescriptionTitle: "Prescription",
+        kLoadRange: "Charge cible",
+        kSetsReps: "Séries × reps",
+        kRest: "Repos",
+        kProgression: "Progression",
+
+        btnAddLog: "Ajouter au journal",
+        btnReport: "Compte‑rendu",
+        btnCopy: "Copier",
+
+        timerTitle: "Timer",
+        timerHint: "Repos recommandé pré-rempli selon l’objectif.",
+        timerStart: "Démarrer",
+        timerPause: "Pause",
+        timerReset: "Réinitialiser",
+
+        formulaTitle: "Détails des formules (e1RM)",
+
+        // Patients
+        logTitle: "Journal patient",
+        logHint: "Ajoute des entrées depuis l’onglet Outil. Clique sur une ligne pour recharger le calcul.",
+        btnExport: "Exporter CSV",
+        btnClear: "Vider le journal",
+        thDate: "Date",
+        thExercise: "Exercice",
+        thGoal: "Objectif",
+        thLoadReps: "Charge × reps",
+        thE1RM: "e1RM",
+        thActions: "Actions",
+        patientTipsTitle: "Aide rapide (clinique)",
+        privacyTitle: "Confidentialité",
+        privacyText: "Les données sont stockées localement dans ton navigateur (localStorage). Rien n’est envoyé sur internet.",
+
+        // Library
+        libraryTitle: "Bibliothèque de mouvements",
+        libraryHint: "10 idées par pattern. Clique sur “Vidéo” pour ouvrir une démonstration.",
+        libSearch: "Recherche",
+        libFilter: "Filtrer par pattern",
+        phLibSearch: "Ex: squat, pallof, excentrique...",
+        libAll: "Tous les patterns",
+        video: "Vidéo",
+
+        // Sources
+        sourcesTitle: "Sources scientifiques",
+        sourcesHint: "Les calculs (e1RM) et les prescriptions (zones, repos, progressions) s’appuient sur des équations publiées, des revues systématiques et des recommandations de sociétés savantes.",
+        bibTitle: "Bibliographie",
+        bibDisclaimer: "Remarque : les équations de prédiction du 1RM restent des estimations (précision variable selon l’exercice, le niveau, la technique, et le nombre de répétitions).",
+        methodTitle: "Méthode dans l’outil",
+        methodText: "L’outil calcule 3 estimations de 1RM à partir d’une série submaximale, puis propose une zone de charge (%1RM) et un format séries×répétitions cohérent avec l’objectif choisi.",
+
+        // Report
+        reportTitle: "Compte‑rendu patient",
+        btnPrint: "Imprimer",
+        btnCopyText: "Copier (texte)",
+        btnClose: "Fermer",
+        patientName: "Patient",
+        patientId: "ID",
+        phPatient: "Nom / initiales",
+        phPatientId: "Ex: 2026-03-04",
+
+        // Dynamic strings
+        invalidInputs: "Merci de renseigner une charge (kg) et un nombre de répétitions valides.",
+        copied: "Copié ✅",
+        cleared: "Journal vidé.",
+        confirmClear: "Vider tout le journal ?",
+        noData: "Aucune donnée.",
+        loadStrategy: "Stratégie",
+        formulaEpley: "Epley",
+        formulaBrzycki: "Brzycki",
+        formulaLombardi: "Lombardi",
+        est1RM: "e1RM",
+        range: "plage",
+        recommended: "recommandé",
+        restRecommended: "Repos recommandé",
+        basedOn: "Basé sur",
+        profileNote: "Note clinique",
+        caution: "Prudence",
+        ok: "OK",
+
+        goal_rehab: "Rééducation / reprise",
+        goal_hypertrophy: "Hypertrophie",
+        goal_strength: "Force",
+        goal_endurance: "Résistance (endurance)",
+
+        profile_general: "Général",
+        profile_knee_oa: "Arthrose genou",
+        profile_achilles: "Tendinopathie Achille",
+        profile_lbp: "Lombalgie chronique",
+        profile_rotator: "Douleur épaule (coiffe)",
+
+        rxLoadText: (min,max)=>`${min}–${max} kg`,
+        rxRestText: (s)=>`${s} s`,
+        setsRepsText: (s,r)=>`${s} × ${r}`,
+        tempoText: (tempo)=>`Tempo : ${tempo}`,
+
+        // report template strings
+        reportH: "Compte‑rendu séance",
+        reportMetaDate: "Date",
+        reportMetaProfile: "Profil",
+        reportMetaGoal: "Objectif",
+        reportSectionResults: "Résultats",
+        reportSectionRx: "Prescription proposée",
+        reportSectionNotes: "Notes / consignes",
+        reportE1rmAvg: "e1RM (moyenne)",
+        reportE1rmRange: "Plage (min–max)",
+        reportInputSet: "Série test",
+        reportPain: "Douleur",
+        reportRpe: "RPE",
+        reportExercise: "Exercice",
+        reportPatient: "Patient",
+        reportPatientId: "ID",
+        reportNotProvided: "Non renseigné",
+        reportCopyTitle: "Résumé de séance",
+        linkLabel: "lien",
+      },
+
+      es: {
+        siteName: "FisioStrength AI",
+        tagline: "Herramienta clínica: fuerza, cargas, informe.",
+        tabTool: "Herramienta",
+        tabPatients: "Pacientes",
+        tabLibrary: "Biblioteca",
+        tabSources: "Fuentes",
+
+        inputTitle: "Entradas (30 segundos)",
+        inputHint: "Introduce una carga y las repeticiones realizadas. El resto es opcional.",
+        fieldExercise: "Ejercicio",
+        fieldProfile: "Perfil / Patología",
+        fieldLoad: "Carga usada",
+        fieldReps: "Repeticiones",
+        fieldGoal: "Objetivo",
+        fieldPain: "Dolor (0–10)",
+        fieldRpe: "RPE (1–10)",
+        fieldNotes: "Nota clínica",
+        optional: "(opcional)",
+
+        phExercise: "Ej: prensa, sentadilla, extensión de rodilla",
+        phLoad: "Ej: 60",
+        phReps: "Ej: 8",
+        phPain: "0–10",
+        phRpe: "Ej: 8",
+        phNotes: "Ej: dolor anterior, aprensión, indicaciones...",
+
+        btnCalc: "Calcular",
+        btnReset: "Reiniciar",
+
+        advTitle: "Opciones avanzadas",
+        advOptional: "(opcional)",
+        fieldStrategy: "Estrategia e1RM",
+        strategyAvg: "Media (recomendada)",
+        strategyMin: "Conservadora (mín)",
+        strategyMax: "Agresiva (máx)",
+        fieldRound: "Redondeo de cargas",
+        advHint: "Consejo: la predicción de 1RM suele ser más fiable entre 2 y 10 repeticiones.",
+
+        resultsTitle: "Resultados",
+        resEmpty: "Haz un cálculo para ver la estimación del 1RM y la prescripción.",
+        prescriptionTitle: "Prescripción",
+        kLoadRange: "Carga objetivo",
+        kSetsReps: "Series × reps",
+        kRest: "Descanso",
+        kProgression: "Progresión",
+
+        btnAddLog: "Añadir al registro",
+        btnReport: "Informe",
+        btnCopy: "Copiar",
+
+        timerTitle: "Temporizador",
+        timerHint: "El descanso recomendado se pre-rellena según el objetivo.",
+        timerStart: "Iniciar",
+        timerPause: "Pausa",
+        timerReset: "Reiniciar",
+
+        formulaTitle: "Detalles de fórmulas (e1RM)",
+
+        // Patients
+        logTitle: "Registro del paciente",
+        logHint: "Añade entradas desde la pestaña Herramienta. Haz clic en una línea para recargar el cálculo.",
+        btnExport: "Exportar CSV",
+        btnClear: "Vaciar registro",
+        thDate: "Fecha",
+        thExercise: "Ejercicio",
+        thGoal: "Objetivo",
+        thLoadReps: "Carga × reps",
+        thE1RM: "e1RM",
+        thActions: "Acciones",
+        patientTipsTitle: "Ayuda rápida (clínica)",
+        privacyTitle: "Privacidad",
+        privacyText: "Los datos se guardan localmente en tu navegador (localStorage). No se envía nada a internet.",
+
+        // Library
+        libraryTitle: "Biblioteca de movimientos",
+        libraryHint: "10 ideas por patrón. Pulsa “Vídeo” para abrir una demostración.",
+        libSearch: "Buscar",
+        libFilter: "Filtrar por patrón",
+        phLibSearch: "Ej: sentadilla, pallof, excéntrico...",
+        libAll: "Todos los patrones",
+        video: "Vídeo",
+
+        // Sources
+        sourcesTitle: "Fuentes científicas",
+        sourcesHint: "Los cálculos (e1RM) y las prescripciones (zonas, descansos, progresiones) se basan en ecuaciones publicadas, revisiones sistemáticas y guías clínicas.",
+        bibTitle: "Bibliografía",
+        bibDisclaimer: "Nota: las ecuaciones para estimar el 1RM son estimaciones (precisión variable según ejercicio, nivel, técnica y repeticiones).",
+        methodTitle: "Método en la herramienta",
+        methodText: "La herramienta calcula 3 estimaciones de 1RM a partir de una serie submáxima y propone una zona de carga (%1RM) y un formato series×reps coherente con el objetivo elegido.",
+
+        // Report
+        reportTitle: "Informe del paciente",
+        btnPrint: "Imprimir",
+        btnCopyText: "Copiar (texto)",
+        btnClose: "Cerrar",
+        patientName: "Paciente",
+        patientId: "ID",
+        phPatient: "Nombre / iniciales",
+        phPatientId: "Ej: 2026-03-04",
+
+        // Dynamic strings
+        invalidInputs: "Introduce una carga (kg) y un número de repeticiones válidos.",
+        copied: "Copiado ✅",
+        cleared: "Registro vaciado.",
+        confirmClear: "¿Vaciar todo el registro?",
+        noData: "Sin datos.",
+        loadStrategy: "Estrategia",
+        formulaEpley: "Epley",
+        formulaBrzycki: "Brzycki",
+        formulaLombardi: "Lombardi",
+        est1RM: "e1RM",
+        range: "rango",
+        recommended: "recomendado",
+        restRecommended: "Descanso recomendado",
+        basedOn: "Basado en",
+        profileNote: "Nota clínica",
+        caution: "Precaución",
+        ok: "OK",
+
+        goal_rehab: "Rehabilitación / retorno",
+        goal_hypertrophy: "Hipertrofia",
+        goal_strength: "Fuerza",
+        goal_endurance: "Resistencia (endurance)",
+
+        profile_general: "General",
+        profile_knee_oa: "Artrosis de rodilla",
+        profile_achilles: "Tendinopatía de Aquiles",
+        profile_lbp: "Lumbalgia crónica",
+        profile_rotator: "Dolor de hombro (manguito)",
+
+        rxLoadText: (min,max)=>`${min}–${max} kg`,
+        rxRestText: (s)=>`${s} s`,
+        setsRepsText: (s,r)=>`${s} × ${r}`,
+        tempoText: (tempo)=>`Tempo: ${tempo}`,
+
+        reportH: "Informe de sesión",
+        reportMetaDate: "Fecha",
+        reportMetaProfile: "Perfil",
+        reportMetaGoal: "Objetivo",
+        reportSectionResults: "Resultados",
+        reportSectionRx: "Prescripción propuesta",
+        reportSectionNotes: "Notas / indicaciones",
+        reportE1rmAvg: "e1RM (media)",
+        reportE1rmRange: "Rango (mín–máx)",
+        reportInputSet: "Serie test",
+        reportPain: "Dolor",
+        reportRpe: "RPE",
+        reportExercise: "Ejercicio",
+        reportPatient: "Paciente",
+        reportPatientId: "ID",
+        reportNotProvided: "No indicado",
+        reportCopyTitle: "Resumen de sesión",
+        linkLabel: "enlace",
+      },
+
+      en: {
+        siteName: "FisioStrength AI",
+        tagline: "Clinical tool: strength, loads, report.",
+        tabTool: "Tool",
+        tabPatients: "Patients",
+        tabLibrary: "Library",
+        tabSources: "Sources",
+
+        inputTitle: "Inputs (30 seconds)",
+        inputHint: "Enter a load and the reps you performed. Everything else is optional.",
+        fieldExercise: "Exercise",
+        fieldProfile: "Profile / Condition",
+        fieldLoad: "Load used",
+        fieldReps: "Reps",
+        fieldGoal: "Goal",
+        fieldPain: "Pain (0–10)",
+        fieldRpe: "RPE (1–10)",
+        fieldNotes: "Clinical note",
+        optional: "(optional)",
+
+        phExercise: "E.g., leg press, squat, knee extension",
+        phLoad: "E.g., 60",
+        phReps: "E.g., 8",
+        phPain: "0–10",
+        phRpe: "E.g., 8",
+        phNotes: "E.g., anterior pain, apprehension, cues...",
+
+        btnCalc: "Calculate",
+        btnReset: "Reset",
+
+        advTitle: "Advanced options",
+        advOptional: "(optional)",
+        fieldStrategy: "e1RM strategy",
+        strategyAvg: "Average (recommended)",
+        strategyMin: "Conservative (min)",
+        strategyMax: "Aggressive (max)",
+        fieldRound: "Load rounding",
+        advHint: "Tip: 1RM prediction is usually more reliable between 2 and 10 reps.",
+
+        resultsTitle: "Results",
+        resEmpty: "Run a calculation to display the estimated 1RM and prescription.",
+        prescriptionTitle: "Prescription",
+        kLoadRange: "Target load",
+        kSetsReps: "Sets × reps",
+        kRest: "Rest",
+        kProgression: "Progression",
+
+        btnAddLog: "Add to log",
+        btnReport: "Report",
+        btnCopy: "Copy",
+
+        timerTitle: "Timer",
+        timerHint: "Recommended rest is prefilled based on the goal.",
+        timerStart: "Start",
+        timerPause: "Pause",
+        timerReset: "Reset",
+
+        formulaTitle: "Formula details (e1RM)",
+
+        // Patients
+        logTitle: "Patient log",
+        logHint: "Add entries from the Tool tab. Click a row to reload the calculation.",
+        btnExport: "Export CSV",
+        btnClear: "Clear log",
+        thDate: "Date",
+        thExercise: "Exercise",
+        thGoal: "Goal",
+        thLoadReps: "Load × reps",
+        thE1RM: "e1RM",
+        thActions: "Actions",
+        patientTipsTitle: "Quick clinical help",
+        privacyTitle: "Privacy",
+        privacyText: "Data is stored locally in your browser (localStorage). Nothing is sent online.",
+
+        // Library
+        libraryTitle: "Movement library",
+        libraryHint: "10 ideas per pattern. Click “Video” to open a demonstration.",
+        libSearch: "Search",
+        libFilter: "Filter by pattern",
+        phLibSearch: "E.g., squat, pallof, eccentric...",
+        libAll: "All patterns",
+        video: "Video",
+
+        // Sources
+        sourcesTitle: "Scientific sources",
+        sourcesHint: "Calculations (e1RM) and prescriptions (zones, rest, progressions) rely on published equations, systematic reviews, and clinical guidelines.",
+        bibTitle: "Bibliography",
+        bibDisclaimer: "Note: 1RM prediction equations are estimates (accuracy varies by exercise, skill level, technique, and rep range).",
+        methodTitle: "Method in the tool",
+        methodText: "The tool computes 3 1RM estimates from a submax set, then proposes a %1RM load zone and a sets×reps template aligned with the selected goal.",
+
+        // Report
+        reportTitle: "Patient report",
+        btnPrint: "Print",
+        btnCopyText: "Copy (text)",
+        btnClose: "Close",
+        patientName: "Patient",
+        patientId: "ID",
+        phPatient: "Name / initials",
+        phPatientId: "E.g., 2026-03-04",
+
+        // Dynamic strings
+        invalidInputs: "Please enter a valid load (kg) and number of reps.",
+        copied: "Copied ✅",
+        cleared: "Log cleared.",
+        confirmClear: "Clear the entire log?",
+        noData: "No data.",
+        loadStrategy: "Strategy",
+        formulaEpley: "Epley",
+        formulaBrzycki: "Brzycki",
+        formulaLombardi: "Lombardi",
+        est1RM: "e1RM",
+        range: "range",
+        recommended: "recommended",
+        restRecommended: "Recommended rest",
+        basedOn: "Based on",
+        profileNote: "Clinical note",
+        caution: "Caution",
+        ok: "OK",
+
+        goal_rehab: "Rehab / return",
+        goal_hypertrophy: "Hypertrophy",
+        goal_strength: "Strength",
+        goal_endurance: "Endurance",
+
+        profile_general: "General",
+        profile_knee_oa: "Knee OA",
+        profile_achilles: "Achilles tendinopathy",
+        profile_lbp: "Chronic low back pain",
+        profile_rotator: "Shoulder pain (RC)",
+
+        rxLoadText: (min,max)=>`${min}–${max} kg`,
+        rxRestText: (s)=>`${s} s`,
+        setsRepsText: (s,r)=>`${s} × ${r}`,
+        tempoText: (tempo)=>`Tempo: ${tempo}`,
+
+        reportH: "Session report",
+        reportMetaDate: "Date",
+        reportMetaProfile: "Profile",
+        reportMetaGoal: "Goal",
+        reportSectionResults: "Results",
+        reportSectionRx: "Proposed prescription",
+        reportSectionNotes: "Notes / cues",
+        reportE1rmAvg: "e1RM (average)",
+        reportE1rmRange: "Range (min–max)",
+        reportInputSet: "Test set",
+        reportPain: "Pain",
+        reportRpe: "RPE",
+        reportExercise: "Exercise",
+        reportPatient: "Patient",
+        reportPatientId: "ID",
+        reportNotProvided: "Not provided",
+        reportCopyTitle: "Session summary",
+        linkLabel: "link",
+      }
+    };
+
+    let LANG = localStorage.getItem("fs_lang") || "fr";
+
+    function t(key){
+      const dict = I18N[LANG] || I18N.fr;
+      const v = dict[key];
+      return v !== undefined ? v : (I18N.fr[key] ?? key);
+    }
+
+    function applyI18n(){
+      document.documentElement.lang = LANG;
+      document.querySelectorAll("[data-i18n]").forEach(el=>{
+        const key = el.getAttribute("data-i18n");
+        el.textContent = t(key);
+      });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{
+        const key = el.getAttribute("data-i18n-placeholder");
+        el.setAttribute("placeholder", t(key));
+      });
+
+      // update lang buttons
+      document.querySelectorAll(".lang button").forEach(btn=>{
+        btn.classList.toggle("active", btn.dataset.lang === LANG);
+      });
+
+      // dynamic select contents + library + tips + last results + table
+      buildSelects();
+      buildLibraryFilter();
+      renderLibrary();
+      renderPatientTips();
+      renderLog();
+      drawChart();
+      // If we already computed something, re-render results in new language
+      if(APP.last){ renderResults(APP.last); }
+      buildBib();
+    }
+
+    // ==========
+    //  DATASETS
+    // ==========
+    const PROFILES = [
+      {
+        id: "general",
+        label: { fr: t("profile_general"), es: t("profile_general"), en: t("profile_general") },
+        // will be rebuilt in buildSelects to avoid stale t()
+        defaultGoal: "strength",
+        note: {
+          fr: "Profil général. Utilise le jugement clinique (douleur, technique, fatigue).",
+          es: "Perfil general. Usa el juicio clínico (dolor, técnica, fatiga).",
+          en: "General profile. Use clinical judgement (pain, technique, fatigue)."
+        }
+      },
+      {
+        id: "knee_oa",
+        defaultGoal: "rehab",
+        note: {
+          fr: "Arthrose genou : l’exercice (supervisé ou non) est recommandé pour améliorer douleur et fonction. Ajuste l’amplitude et la tolérance à la douleur.",
+          es: "Artrosis de rodilla: el ejercicio (supervisado o no) se recomienda para mejorar dolor y función. Ajusta rango y tolerancia al dolor.",
+          en: "Knee OA: exercise (supervised or not) is recommended to improve pain and function. Adjust range and pain tolerance."
+        }
+      },
+      {
+        id: "achilles",
+        defaultGoal: "strength",
+        note: {
+          fr: "Achille : charge progressive (HSR / eccentrics) + modèle de douleur (douleur tolérable ≤5/10 pendant/après et pas d’aggravation le lendemain).",
+          es: "Aquiles: carga progresiva (HSR / excéntricos) + modelo de dolor (dolor tolerable ≤5/10 durante/después y sin empeorar al día siguiente).",
+          en: "Achilles: progressive loading (HSR / eccentrics) + pain-monitoring model (pain ≤5/10 during/after, no next-day flare)."
+        }
+      },
+      {
+        id: "lbp",
+        defaultGoal: "rehab",
+        note: {
+          fr: "Lombalgie chronique : l’exercice améliore douleur et fonction (approche graduée). Priorise régularité + exposition progressive.",
+          es: "Lumbalgia crónica: el ejercicio mejora dolor y función (enfoque gradual). Prioriza regularidad + exposición progresiva.",
+          en: "Chronic low back pain: exercise improves pain and function (graded approach). Prioritize consistency + progressive exposure."
+        }
+      },
+      {
+        id: "rotator",
+        defaultGoal: "rehab",
+        note: {
+          fr: "Épaule (coiffe) : rééducation active orientée tâches (exercices + éducation). Surveille la dose (FITT).",
+          es: "Hombro (manguito): rehabilitación activa orientada a tareas (ejercicio + educación). Controla la dosis (FITT).",
+          en: "Shoulder (rotator cuff): active, task-oriented rehab (exercise + education). Monitor dose (FITT)."
+        }
+      }
+    ];
+
+    const GOALS = {
+      rehab: {
+        id:"rehab",
+        labelKey:"goal_rehab",
+        zone:[0.50,0.70],
+        sets:"2–4",
+        reps:"8–12",
+        rest:[60,120],
+        tempo:"2–0–2",
+        prog:"2–10%",
+        progHint:{
+          fr:"Augmente si la technique est stable et si la séance reste bien tolérée.",
+          es:"Aumenta si la técnica es estable y la sesión se tolera bien.",
+          en:"Increase if technique is solid and the session is well tolerated."
+        }
+      },
+      hypertrophy:{
+        id:"hypertrophy",
+        labelKey:"goal_hypertrophy",
+        zone:[0.67,0.85],
+        sets:"3–5",
+        reps:"6–12",
+        rest:[60,120],
+        tempo:"2–0–2",
+        prog:{fr:"+ charge / + reps", es:"+ carga / + reps", en:"+ load / + reps"},
+        progHint:{
+          fr:"Quand tu dépasses le haut de la plage de reps, augmente légèrement la charge.",
+          es:"Cuando superas el tope de reps, sube ligeramente la carga.",
+          en:"When you exceed the top of the rep range, slightly increase load."
+        }
+      },
+      strength:{
+        id:"strength",
+        labelKey:"goal_strength",
+        // clinic-friendly default. You can still change in advanced later if needed.
+        zone:[0.75,0.90],
+        sets:"3–5",
+        reps:"4–8",
+        rest:[120,180],
+        tempo:"1–0–2",
+        prog:"2–10%",
+        progHint:{
+          fr:"Si tu peux faire +1–2 reps au-dessus de la cible, augmente de 2–10%.",
+          es:"Si puedes hacer +1–2 reps por encima del objetivo, aumenta 2–10%.",
+          en:"If you can do +1–2 reps above target, increase by 2–10%."
+        }
+      },
+      endurance:{
+        id:"endurance",
+        labelKey:"goal_endurance",
+        zone:[0.40,0.60],
+        sets:"2–4",
+        reps:"12–20",
+        rest:[30,90],
+        tempo:"2–0–2",
+        prog:{fr:"+ volume", es:"+ volumen", en:"+ volume"},
+        progHint:{
+          fr:"Commence par augmenter les reps, puis la charge si la tolérance est bonne.",
+          es:"Primero aumenta reps, luego la carga si la tolerancia es buena.",
+          en:"Increase reps first, then load if tolerance is good."
+        }
+      }
+    };
+
+    // Movement library dataset: 10 exercises per pattern
+    const PATTERNS = [
+      {
+        id:"squat",
+        name:{
+          fr:"Squat (dominant genou)",
+          es:"Sentadilla (dominante rodilla)",
+          en:"Squat (knee-dominant)"
+        },
+        desc:{
+          fr:"Se relever, s’asseoir, monter des escaliers. Prioritaire genou/hanche.",
+          es:"Levantarse, sentarse, subir escaleras. Prioridad rodilla/cadera.",
+          en:"Sit-to-stand, stairs, daily function. Knee/hip priority."
+        },
+        exercises:[
+          {name:{fr:"Squat au poids du corps", es:"Sentadilla con peso corporal", en:"Bodyweight squat"}, tags:"BW"},
+          {name:{fr:"Sit-to-stand (chaise)", es:"Levantarse de la silla", en:"Sit-to-stand (chair)"}, tags:"BW"},
+          {name:{fr:"Goblet squat", es:"Sentadilla goblet", en:"Goblet squat"}, tags:"DB/KB"},
+          {name:{fr:"Box squat", es:"Sentadilla a caja", en:"Box squat"}, tags:"BW/BB"},
+          {name:{fr:"Leg press", es:"Prensa de piernas", en:"Leg press"}, tags:"Machine"},
+          {name:{fr:"Front squat", es:"Sentadilla frontal", en:"Front squat"}, tags:"BB"},
+          {name:{fr:"Back squat", es:"Sentadilla trasera", en:"Back squat"}, tags:"BB"},
+          {name:{fr:"Spanish squat", es:"Sentadilla española", en:"Spanish squat"}, tags:"Band"},
+          {name:{fr:"Wall sit (chaise)", es:"Sentadilla isométrica en pared", en:"Wall sit"}, tags:"Isometric"},
+          {name:{fr:"Squat assisté TRX", es:"Sentadilla asistida con TRX", en:"TRX-assisted squat"}, tags:"TRX"}
+        ]
+      },
+      {
+        id:"hinge",
+        name:{fr:"Charnière (hip hinge)", es:"Bisagra de cadera (hip hinge)", en:"Hinge (hip-dominant)"},
+        desc:{fr:"Hanche dominante : ramasser, se pencher, protéger le dos.", es:"Dominante cadera: levantar objetos, inclinarse, proteger la espalda.", en:"Hip-dominant: picking up, bending, posterior chain."},
+        exercises:[
+          {name:{fr:"Hip hinge (bâton)", es:"Bisagra de cadera con palo", en:"Hip hinge drill (dowel)"}, tags:"Skill"},
+          {name:{fr:"Soulevé de terre roumain (RDL)", es:"Peso muerto rumano (RDL)", en:"Romanian deadlift (RDL)"}, tags:"BB/DB"},
+          {name:{fr:"Soulevé de terre (conventionnel)", es:"Peso muerto (convencional)", en:"Deadlift (conventional)"}, tags:"BB"},
+          {name:{fr:"Good morning", es:"Good morning", en:"Good morning"}, tags:"BB"},
+          {name:{fr:"Hip thrust", es:"Hip thrust", en:"Hip thrust"}, tags:"BB/BW"},
+          {name:{fr:"Pont fessier (glute bridge)", es:"Puente de glúteo", en:"Glute bridge"}, tags:"BW/DB"},
+          {name:{fr:"Tirage câble entre jambes (pull‑through)", es:"Pull-through en polea", en:"Cable pull-through"}, tags:"Cable"},
+          {name:{fr:"Extension lombaire 45°", es:"Extensión lumbar 45°", en:"Back extension (45°)"}, tags:"BW"},
+          {name:{fr:"RDL une jambe", es:"Peso muerto rumano a una pierna", en:"Single-leg RDL"}, tags:"DB/BW"},
+          {name:{fr:"Kettlebell swing (si indiqué)", es:"Kettlebell swing (si procede)", en:"Kettlebell swing (if appropriate)"}, tags:"Power"}
+        ]
+      },
+      {
+        id:"lunge",
+        name:{fr:"Fente / unilatéral", es:"Zancada / unilateral", en:"Lunge / single-leg"},
+        desc:{fr:"Contrôle unipodal, montée d’escalier, sport. Très utile en kiné.", es:"Control unipodal, subir escaleras, deporte. Muy útil en fisio.", en:"Single-leg control, stairs, sport. Very useful in rehab."},
+        exercises:[
+          {name:{fr:"Fente statique", es:"Zancada estática", en:"Static lunge"}, tags:"BW"},
+          {name:{fr:"Fente arrière", es:"Zancada hacia atrás", en:"Reverse lunge"}, tags:"BW/DB"},
+          {name:{fr:"Fente avant", es:"Zancada hacia delante", en:"Forward lunge"}, tags:"BW/DB"},
+          {name:{fr:"Fentes marchées", es:"Zancadas caminando", en:"Walking lunges"}, tags:"BW/DB"},
+          {name:{fr:"Split squat bulgare", es:"Sentadilla búlgara", en:"Bulgarian split squat"}, tags:"BW/DB"},
+          {name:{fr:"Step-up", es:"Step-up", en:"Step-up"}, tags:"BW/DB"},
+          {name:{fr:"Step-down (contrôle)", es:"Step-down (control)", en:"Step-down (control)"}, tags:"BW"},
+          {name:{fr:"Fente latérale", es:"Zancada lateral", en:"Lateral lunge"}, tags:"BW/DB"},
+          {name:{fr:"Skater squat (progression)", es:"Skater squat (progresión)", en:"Skater squat (progression)"}, tags:"BW"},
+          {name:{fr:"Isométrie unipodale (split squat hold)", es:"Isométrico (split squat hold)", en:"Split squat isometric hold"}, tags:"Isometric"}
+        ]
+      },
+      {
+        id:"push",
+        name:{fr:"Poussée (push)", es:"Empuje (push)", en:"Push"},
+        desc:{fr:"Pousser, se relever, stabilité scapulaire. Inclut horizontal + vertical.", es:"Empujar, levantarse, estabilidad escapular. Incluye horizontal + vertical.", en:"Pressing, getting up, scapular control. Includes horizontal + vertical."},
+        exercises:[
+          {name:{fr:"Pompes au mur", es:"Flexiones en pared", en:"Wall push-up"}, tags:"BW"},
+          {name:{fr:"Pompes inclinées", es:"Flexiones inclinadas", en:"Incline push-up"}, tags:"BW"},
+          {name:{fr:"Pompes", es:"Flexiones", en:"Push-up"}, tags:"BW"},
+          {name:{fr:"Développé couché haltères", es:"Press de banca con mancuernas", en:"Dumbbell bench press"}, tags:"DB"},
+          {name:{fr:"Développé couché barre", es:"Press de banca con barra", en:"Barbell bench press"}, tags:"BB"},
+          {name:{fr:"Presse poitrine machine", es:"Press de pecho en máquina", en:"Chest press machine"}, tags:"Machine"},
+          {name:{fr:"Landmine press", es:"Landmine press", en:"Landmine press"}, tags:"BB"},
+          {name:{fr:"Développé militaire haltères", es:"Press militar con mancuernas", en:"Dumbbell overhead press"}, tags:"DB"},
+          {name:{fr:"Élévations scapulaires (push-up plus)", es:"Push-up plus", en:"Push-up plus"}, tags:"Scapula"},
+          {name:{fr:"Développé élastique", es:"Press con banda", en:"Band press"}, tags:"Band"}
+        ]
+      },
+      {
+        id:"pull",
+        name:{fr:"Tirage (pull)", es:"Tracción (pull)", en:"Pull"},
+        desc:{fr:"Tirer, posture, contrôle scapulaire. Inclut horizontal + vertical.", es:"Tirar, postura, control escapular. Incluye horizontal + vertical.", en:"Pulling, posture, scapular control. Includes horizontal + vertical."},
+        exercises:[
+          {name:{fr:"Row élastique", es:"Remo con banda", en:"Band row"}, tags:"Band"},
+          {name:{fr:"Row assis poulie", es:"Remo en polea sentado", en:"Seated cable row"}, tags:"Cable"},
+          {name:{fr:"Row haltère unilatéral", es:"Remo con mancuerna", en:"One-arm dumbbell row"}, tags:"DB"},
+          {name:{fr:"Row inversé (TRX)", es:"Remo invertido (TRX)", en:"Inverted row (TRX)"}, tags:"TRX"},
+          {name:{fr:"Tirage vertical (lat pulldown)", es:"Jalón al pecho", en:"Lat pulldown"}, tags:"Machine"},
+          {name:{fr:"Tractions assistées", es:"Dominadas asistidas", en:"Assisted pull-up"}, tags:"Machine/Band"},
+          {name:{fr:"Tractions / chin-up", es:"Dominadas / chin-up", en:"Pull-up / chin-up"}, tags:"BW"},
+          {name:{fr:"Face pull (poulie/élastique)", es:"Face pull", en:"Face pull"}, tags:"Cable/Band"},
+          {name:{fr:"Row poitrine soutenue", es:"Remo con apoyo de pecho", en:"Chest-supported row"}, tags:"DB/Machine"},
+          {name:{fr:"Scapular pull-up", es:"Dominada escapular", en:"Scapular pull-up"}, tags:"BW"}
+        ]
+      },
+      {
+        id:"carry",
+        name:{fr:"Porté / locomotion", es:"Cargas / locomoción", en:"Carry / locomotion"},
+        desc:{fr:"Transfert, gainage en mouvement, capacité. Très utile en réathlétisation.", es:"Transferencia, core en movimiento, capacidad. Útil en readaptación.", en:"Transfer, moving core, work capacity. Great for return to sport."},
+        exercises:[
+          {name:{fr:"Farmer carry", es:"Farmer carry", en:"Farmer carry"}, tags:"DB/KB"},
+          {name:{fr:"Suitcase carry", es:"Suitcase carry", en:"Suitcase carry"}, tags:"DB/KB"},
+          {name:{fr:"Front rack carry", es:"Front rack carry", en:"Front rack carry"}, tags:"KB/BB"},
+          {name:{fr:"Overhead carry", es:"Overhead carry", en:"Overhead carry"}, tags:"KB/DB"},
+          {name:{fr:"Bear hug carry (sac)", es:"Cargar abrazo de oso (saco)", en:"Bear hug carry (sandbag)"}, tags:"Sandbag"},
+          {name:{fr:"Marche en fente (carry léger)", es:"Caminata en zancada (carga ligera)", en:"Lunge walk (light carry)"}, tags:"DB"},
+          {name:{fr:"Sled push/pull", es:"Empuje/arrastre de trineo", en:"Sled push/pull"}, tags:"Sled"},
+          {name:{fr:"Marcher + genoux hauts (march)", es:"Marcha con rodillas altas", en:"Marching carry"}, tags:"KB/DB"},
+          {name:{fr:"Waiter carry", es:"Waiter carry", en:"Waiter carry"}, tags:"KB"},
+          {name:{fr:"Bottom-up carry", es:"Carry bottom-up", en:"Bottom-up carry"}, tags:"KB"}
+        ]
+      },
+      {
+        id:"rotation",
+        name:{fr:"Rotation / anti‑rotation", es:"Rotación / anti‑rotación", en:"Rotation / anti-rotation"},
+        desc:{fr:"Contrôle du tronc, sport, prévention. Priorise qualité + respiration.", es:"Control del tronco, deporte, prevención. Prioriza calidad + respiración.", en:"Trunk control, sport, prevention. Prioritize quality + breathing."},
+        exercises:[
+          {name:{fr:"Pallof press", es:"Press Pallof", en:"Pallof press"}, tags:"Band/Cable"},
+          {name:{fr:"Pallof hold (isométrie)", es:"Pallof hold (isométrico)", en:"Pallof hold (isometric)"}, tags:"Band/Cable"},
+          {name:{fr:"Woodchop (haut→bas)", es:"Woodchop (alto→bajo)", en:"Woodchop (high→low)"}, tags:"Cable/Band"},
+          {name:{fr:"Lift (bas→haut)", es:"Lift (bajo→alto)", en:"Lift (low→high)"}, tags:"Cable/Band"},
+          {name:{fr:"Rotation assise élastique", es:"Rotación sentada con banda", en:"Seated band rotation"}, tags:"Band"},
+          {name:{fr:"Russian twist (si toléré)", es:"Russian twist (si se tolera)", en:"Russian twist (if tolerated)"}, tags:"BW"},
+          {name:{fr:"Lancer med-ball rotatoire", es:"Lanzamiento rotacional con balón medicinal", en:"Med-ball rotational throw"}, tags:"Power"},
+          {name:{fr:"Cable anti‑rotation walkout", es:"Walkout anti‑rotación", en:"Anti-rotation walkout"}, tags:"Cable/Band"},
+          {name:{fr:"Dead bug anti‑rotation (band)", es:"Dead bug anti‑rotación (banda)", en:"Dead bug anti-rotation (band)"}, tags:"Core"},
+          {name:{fr:"Chop isométrique (hold)", es:"Chop isométrico (hold)", en:"Isometric chop hold"}, tags:"Isometric"}
+        ]
+      },
+      {
+        id:"core",
+        name:{fr:"Gainage / tronc", es:"Core / tronco", en:"Core / trunk"},
+        desc:{fr:"Anti‑extension, anti‑flexion, anti‑inclinaison. Base pour douleur lombaire.", es:"Anti‑extensión, anti‑flexión, anti‑inclinación. Base para lumbalgia.", en:"Anti-extension, anti-flexion, anti-lateral flexion. Great for LBP."},
+        exercises:[
+          {name:{fr:"Planche", es:"Plancha", en:"Plank"}, tags:"Isometric"},
+          {name:{fr:"Planche latérale", es:"Plancha lateral", en:"Side plank"}, tags:"Isometric"},
+          {name:{fr:"Dead bug", es:"Dead bug", en:"Dead bug"}, tags:"Control"},
+          {name:{fr:"Bird dog", es:"Bird dog", en:"Bird dog"}, tags:"Control"},
+          {name:{fr:"Curl‑up (McGill)", es:"Curl-up (McGill)", en:"McGill curl-up"}, tags:"Control"},
+          {name:{fr:"Stir-the-pot", es:"Stir-the-pot", en:"Stir-the-pot"}, tags:"Ball"},
+          {name:{fr:"Hollow hold (progression)", es:"Hollow hold (progresión)", en:"Hollow hold (progression)"}, tags:"BW"},
+          {name:{fr:"Suitcase carry (gainage)", es:"Suitcase carry (core)", en:"Suitcase carry (core)"}, tags:"Carry"},
+          {name:{fr:"Side plank + abduction", es:"Plancha lateral + abducción", en:"Side plank + abduction"}, tags:"Glute"},
+          {name:{fr:"Anti‑extension rollout (ab wheel)", es:"Rollout (rueda)", en:"Ab wheel rollout"}, tags:"Advanced"}
+        ]
+      },
+      {
+        id:"ankle",
+        name:{fr:"Cheville / mollet", es:"Tobillo / gemelo", en:"Ankle / calf"},
+        desc:{fr:"Essentiel pour tendons/retour course. Progressif (douleur tolérable).", es:"Esencial para tendones/retorno a carrera. Progresivo (dolor tolerable).", en:"Key for tendons/return to running. Progressive (tolerable pain)."},
+        exercises:[
+          {name:{fr:"Élévations mollets bilatérales", es:"Elevación de talones bilateral", en:"Bilateral calf raise"}, tags:"BW"},
+          {name:{fr:"Élévations mollets unilatérales", es:"Elevación de talón unilateral", en:"Single-leg calf raise"}, tags:"BW"},
+          {name:{fr:"Mollets sur step (amplitude)", es:"Gemelos en escalón (amplitud)", en:"Calf raise on step"}, tags:"BW"},
+          {name:{fr:"HSR mollet (lourd et lent)", es:"HSR gemelo (lento y pesado)", en:"HSR calf raise (heavy-slow)"}, tags:"HSR"},
+          {name:{fr:"Soleus raise (genou fléchi)", es:"Elevación de sóleo (rodilla flexionada)", en:"Soleus raise (bent-knee)"}, tags:"BW/Load"},
+          {name:{fr:"Isométrie mollet (45–60s)", es:"Isométrico gemelo (45–60s)", en:"Calf isometric hold (45–60s)"}, tags:"Isometric"},
+          {name:{fr:"Tibialis raise", es:"Tibialis raise", en:"Tibialis raise"}, tags:"BW"},
+          {name:{fr:"Marche sur pointes", es:"Caminar de puntillas", en:"Toe walk"}, tags:"Gait"},
+          {name:{fr:"Marche sur talons", es:"Caminar sobre talones", en:"Heel walk"}, tags:"Gait"},
+          {name:{fr:"Sauts pogo (progression)", es:"Saltos pogo (progresión)", en:"Pogo jumps (progression)"}, tags:"Plyo"}
+        ]
+      },
+      {
+        id:"hip",
+        name:{fr:"Stabilité hanche / bassin", es:"Estabilidad cadera / pelvis", en:"Hip / pelvis stability"},
+        desc:{fr:"Plan frontal : contrôle du genou (valgus), bassin, marche.", es:"Plano frontal: control de rodilla (valgo), pelvis, marcha.", en:"Frontal plane: knee valgus control, pelvis, gait."},
+        exercises:[
+          {name:{fr:"Clamshell", es:"Clamshell", en:"Clamshell"}, tags:"Band"},
+          {name:{fr:"Side-lying hip abduction", es:"Abducción de cadera lateral", en:"Side-lying hip abduction"}, tags:"BW"},
+          {name:{fr:"Monster walk", es:"Monster walk", en:"Monster walk"}, tags:"Band"},
+          {name:{fr:"Lateral band walk", es:"Caminata lateral con banda", en:"Lateral band walk"}, tags:"Band"},
+          {name:{fr:"Hip hike (step)", es:"Hip hike (escalón)", en:"Hip hike (step)"}, tags:"BW"},
+          {name:{fr:"Single-leg balance + reach", es:"Equilibrio 1 pierna + alcance", en:"Single-leg balance + reach"}, tags:"Control"},
+          {name:{fr:"Copenhagen plank (progression)", es:"Plancha Copenhagen (progresión)", en:"Copenhagen plank (progression)"}, tags:"Adductors"},
+          {name:{fr:"Side plank (glute med focus)", es:"Plancha lateral (glúteo medio)", en:"Side plank (glute med)"}, tags:"Core"},
+          {name:{fr:"Step-down + contrôle valgus", es:"Step-down + control valgo", en:"Step-down + valgus control"}, tags:"BW"},
+          {name:{fr:"Single-leg RDL (stabilité)", es:"RDL 1 pierna (estabilidad)", en:"Single-leg RDL (stability)"}, tags:"DB/BW"}
+        ]
+      }
+    ];
+
+    // ==========
+    //  APP STATE
+    // ==========
+    const APP = {
+      last: null,
+      timer: { seconds: 90, remaining: 90, running:false, interval:null }
+    };
+
+    // ==========
+    //  UTILITIES
+    // ==========
+    const pad2 = n => String(n).padStart(2,"0");
+    function todayISO(){
+      const d = new Date();
+      return `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
+    }
+    function fmtKg(x){
+      if(!isFinite(x)) return "—";
+      return (Math.round(x*10)/10).toFixed(1);
+    }
+    function roundToStep(x, step){
+      const s = Number(step);
+      if(!isFinite(x) || !isFinite(s) || s<=0) return x;
+      return Math.round(x / s) * s;
+    }
+    function clamp(x,a,b){ return Math.min(b, Math.max(a, x)); }
+
+    function youtubeSearchUrl(query){
+      const suffix = (LANG==="es") ? " ejercicio demostración" : (LANG==="fr" ? " exercice démonstration" : " exercise demo");
+      return "https://www.youtube.com/results?search_query=" + encodeURIComponent(query + suffix);
+    }
+
+    // ==========
+    //  CORE CALCS (e1RM)
+    // ==========
+    function calcE1RM(weight, reps){
+      const w = weight, r = reps;
+      const epley = w * (1 + r/30);
+      const brzycki = w / (1.0278 - 0.0278*r);
+      const lombardi = w * Math.pow(r, 0.10);
+      const min = Math.min(epley, brzycki, lombardi);
+      const max = Math.max(epley, brzycki, lombardi);
+      const avg = (epley + brzycki + lombardi) / 3;
+      return { epley, brzycki, lombardi, min, max, avg };
+    }
+
+    function selectE1RM(e1, strategy){
+      if(strategy==="min") return e1.min;
+      if(strategy==="max") return e1.max;
+      return e1.avg;
+    }
+
+    // ==========
+    //  PRESCRIPTION
+    // ==========
+    function buildPrescription(e1rm, goalId, profileId){
+      const g = GOALS[goalId] || GOALS.strength;
+      const [pMin, pMax] = g.zone;
+      const step = Number(document.getElementById("roundTo").value || 0.5);
+      const minLoad = roundToStep(e1rm * pMin, step);
+      const maxLoad = roundToStep(e1rm * pMax, step);
+
+      // profile-specific clinical cues
+      let clinical = "";
+      let clinicalType = "note";
+      const pain = parseFloat(document.getElementById("pain").value);
+      const painVal = isFinite(pain) ? pain : null;
+
+      if(profileId==="achilles"){
+        // Pain-monitoring model: pain <=5/10 is generally acceptable if no next-day flare (Silbernagel).
+        if(painVal !== null){
+          if(painVal <= 5){
+            clinicalType = "ok";
+            clinical = (LANG==="fr")
+              ? "Achille : douleur ≤5/10 pendant/après est généralement tolérable si elle ne s’aggrave pas le lendemain (modèle de douleur)."
+              : (LANG==="es")
+                ? "Aquiles: dolor ≤5/10 durante/después suele ser tolerable si no empeora al día siguiente (modelo de dolor)."
+                : "Achilles: pain ≤5/10 during/after is often acceptable if it does not flare the next day (pain-monitoring model).";
+          }else{
+            clinicalType = "warn";
+            clinical = (LANG==="fr")
+              ? "Achille : douleur >5/10 → réduire charge/amplitude ou passer en isométriques, puis re‑tester la tolérance."
+              : (LANG==="es")
+                ? "Aquiles: dolor >5/10 → reduce carga/rango o usa isométricos, luego re‑evalúa la tolerancia."
+                : "Achilles: pain >5/10 → reduce load/range or use isometrics, then reassess tolerance.";
+          }
+        }else{
+          clinical = (LANG==="fr")
+            ? "Achille : utilise le modèle de douleur (≤5/10) + surveille la réponse à 24h."
+            : (LANG==="es")
+              ? "Aquiles: usa el modelo de dolor (≤5/10) y controla la respuesta a 24h."
+              : "Achilles: use the pain-monitoring model (≤5/10) and monitor 24h response.";
+        }
+      } else {
+        // generic pain guidance
+        if(painVal !== null){
+          if(painVal <= 3){
+            clinicalType="ok";
+            clinical = (LANG==="fr")
+              ? "Douleur basse (0–3/10) : OK si la technique reste propre."
+              : (LANG==="es")
+                ? "Dolor bajo (0–3/10): OK si la técnica es buena."
+                : "Low pain (0–3/10): OK if technique stays solid.";
+          } else if(painVal <= 5){
+            clinicalType="note";
+            clinical = (LANG==="fr")
+              ? "Douleur modérée (4–5/10) : acceptable si elle redescend rapidement et sans effet rebond."
+              : (LANG==="es")
+                ? "Dolor moderado (4–5/10): aceptable si baja rápido y sin rebote."
+                : "Moderate pain (4–5/10): acceptable if it settles quickly and no flare-up.";
+          } else {
+            clinicalType="warn";
+            clinical = (LANG==="fr")
+              ? "Douleur élevée (>5/10) : réduire charge/amplitude, ralentir, ou choisir une variante plus tolérable."
+              : (LANG==="es")
+                ? "Dolor alto (>5/10): reduce carga/rango, baja velocidad o usa una variante más tolerable."
+                : "High pain (>5/10): reduce load/range, slow down, or choose a more tolerable variation.";
+          }
+        } else {
+          clinicalType="note";
+          clinical = (LANG==="fr")
+            ? "Astuce : renseigne la douleur (0–10) pour obtenir un feu tricolore simple."
+            : (LANG==="es")
+              ? "Consejo: añade el dolor (0–10) para obtener un semáforo simple."
+              : "Tip: enter pain (0–10) to get a simple traffic-light cue.";
+        }
+      }
+
+      // Achilles: show optional HSR microcycle (simplified)
+      let micro = null;
+      if(profileId==="achilles"){
+        micro = [
+          { week:1, sets:"3", reps:"15", pct:0.60, tempo:"3–0–3", rest:"120–180" },
+          { week:2, sets:"3", reps:"12", pct:0.70, tempo:"3–0–3", rest:"120–180" },
+          { week:3, sets:"4", reps:"10", pct:0.75, tempo:"3–0–3", rest:"150–210" },
+          { week:4, sets:"4", reps:"8",  pct:0.80, tempo:"3–0–3", rest:"150–240" }
+        ];
+      }
+
+      return {
+        goal:g,
+        loadMin:minLoad,
+        loadMax:maxLoad,
+        pctMin: Math.round(pMin*100),
+        pctMax: Math.round(pMax*100),
+        clinical, clinicalType,
+        micro
+      };
+    }
+
+    // ==========
+    //  RENDER: selects
+    // ==========
+    function buildSelects(){
+      // build profiles
+      const profileSel = document.getElementById("profile");
+      const goalSel = document.getElementById("goal");
+
+      const currentProfile = profileSel.value || "general";
+      const currentGoal = goalSel.value || null;
+
+      profileSel.innerHTML = "";
+      const profileOptions = [
+        {id:"general", label:t("profile_general")},
+        {id:"knee_oa", label:t("profile_knee_oa")},
+        {id:"achilles", label:t("profile_achilles")},
+        {id:"lbp", label:t("profile_lbp")},
+        {id:"rotator", label:t("profile_rotator")}
+      ];
+      profileOptions.forEach(p=>{
+        const opt = document.createElement("option");
+        opt.value = p.id;
+        opt.textContent = p.label;
+        profileSel.appendChild(opt);
+      });
+      profileSel.value = currentProfile in Object.fromEntries(profileOptions.map(p=>[p.id,true])) ? currentProfile : "general";
+
+      // build goals
+      goalSel.innerHTML = "";
+      const goalOptions = [
+        {id:"rehab", label:t("goal_rehab")},
+        {id:"strength", label:t("goal_strength")},
+        {id:"hypertrophy", label:t("goal_hypertrophy")},
+        {id:"endurance", label:t("goal_endurance")}
+      ];
+      goalOptions.forEach(g=>{
+        const opt=document.createElement("option");
+        opt.value=g.id;
+        opt.textContent=g.label;
+        goalSel.appendChild(opt);
+      });
+
+      // set default goal based on profile, but only if user hasn't already selected one in this session
+      const defaultGoal = (profileSel.value==="achilles") ? "strength" :
+                         (profileSel.value==="knee_oa") ? "rehab" :
+                         (profileSel.value==="lbp") ? "rehab" :
+                         (profileSel.value==="rotator") ? "rehab" :
+                         "strength";
+      goalSel.value = currentGoal || defaultGoal;
+
+      // update strategy select option text (because data-i18n doesn't apply inside <option> reliably)
+      const strategySel = document.getElementById("strategy");
+      strategySel.querySelector('option[value="avg"]').textContent = t("strategyAvg");
+      strategySel.querySelector('option[value="min"]').textContent = t("strategyMin");
+      strategySel.querySelector('option[value="max"]').textContent = t("strategyMax");
+
+      // events: profile->update default goal + tips
+      profileSel.onchange = () => {
+        // update goal default only if user hasn't changed goal manually since load
+        const gDefault = (profileSel.value==="achilles") ? "strength" :
+                         (profileSel.value==="knee_oa") ? "rehab" :
+                         (profileSel.value==="lbp") ? "rehab" :
+                         (profileSel.value==="rotator") ? "rehab" :
+                         "strength";
+        goalSel.value = gDefault;
+        updateTimerRecommendation();
+        renderPatientTips();
+        if(APP.last){ // recompute prescription with same e1RM
+          calculate();
+        }
+      };
+
+      goalSel.onchange = () => {
+        updateTimerRecommendation();
+        if(APP.last){ calculate(); }
+      };
+
+      // update timer recommendation now
+      updateTimerRecommendation();
+    }
+
+    // ==========
+    //  TIMER
+    // ==========
+    function setTimer(seconds){
+      APP.timer.seconds = seconds;
+      APP.timer.remaining = seconds;
+      updateClock();
+      // update chip active
+      document.querySelectorAll(".chip").forEach(ch=>{
+        ch.classList.toggle("active", Number(ch.dataset.seconds)===seconds);
+      });
+    }
+    function updateClock(){
+      const m = Math.floor(APP.timer.remaining/60);
+      const s = APP.timer.remaining%60;
+      document.getElementById("clock").textContent = `${pad2(m)}:${pad2(s)}`;
+    }
+    function startTimer(){
+      if(APP.timer.running) return;
+      APP.timer.running = true;
+      APP.timer.interval = setInterval(()=>{
+        APP.timer.remaining = Math.max(0, APP.timer.remaining - 1);
+        updateClock();
+        if(APP.timer.remaining===0){
+          pauseTimer();
+          // gentle beep via vibration if available
+          if(navigator.vibrate) navigator.vibrate([120,80,120]);
+        }
+      }, 1000);
+    }
+    function pauseTimer(){
+      APP.timer.running = false;
+      if(APP.timer.interval){ clearInterval(APP.timer.interval); APP.timer.interval=null; }
+    }
+    function resetTimer(){
+      pauseTimer();
+      APP.timer.remaining = APP.timer.seconds;
+      updateClock();
+    }
+
+    function updateTimerRecommendation(){
+      const goalId = document.getElementById("goal").value || "strength";
+      const g = GOALS[goalId] || GOALS.strength;
+      const rec = g.rest; // [min,max]
+      const msg = (LANG==="fr")
+        ? `Repos recommandé : ${rec[0]}–${rec[1]} s (${t(g.labelKey)}).`
+        : (LANG==="es")
+          ? `Descanso recomendado: ${rec[0]}–${rec[1]} s (${t(g.labelKey)}).`
+          : `Recommended rest: ${rec[0]}–${rec[1]} s (${t(g.labelKey)}).`;
+      document.getElementById("timerRec").textContent = msg;
+
+      // choose a default timer close to the midpoint and set
+      const target = Math.round((rec[0]+rec[1])/2);
+      // snap to nearest preset
+      const presets = [30,60,90,120,180];
+      let best = presets[0], bestD = Infinity;
+      presets.forEach(p=>{
+        const d = Math.abs(p-target);
+        if(d<bestD){ bestD=d; best=p; }
+      });
+      setTimer(best);
+    }
+
+    // ==========
+    //  CALCULATE + RENDER RESULTS
+    // ==========
+    function calculate(){
+      const w = parseFloat(document.getElementById("loadKg").value);
+      const r = parseInt(document.getElementById("reps").value, 10);
+      if(!isFinite(w) || w<=0 || !isFinite(r) || r<=0){
+        alert(t("invalidInputs"));
+        return;
+      }
+      const goalId = document.getElementById("goal").value;
+      const profileId = document.getElementById("profile").value;
+      const strategy = document.getElementById("strategy").value || "avg";
+
+      const e = calcE1RM(w, r);
+      const chosen = selectE1RM(e, strategy);
+      const rx = buildPrescription(chosen, goalId, profileId);
+
+      const data = {
+        ts: Date.now(),
+        date: todayISO(),
+        exercise: (document.getElementById("exName").value || "").trim(),
+        load: w,
+        reps: r,
+        profileId,
+        goalId,
+        pain: parseFloat(document.getElementById("pain").value),
+        rpe: parseFloat(document.getElementById("rpe").value),
+        notes: (document.getElementById("notes").value || "").trim(),
+        strategy,
+        e1rm: e,
+        e1rmChosen: chosen,
+        rx
+      };
+      APP.last = data;
+      localStorage.setItem("fs_last", JSON.stringify(data));
+      document.getElementById("lastSaved").textContent = `${t("basedOn")} ${data.date}`;
+
+      renderResults(data);
+    }
+
+    function renderResults(data){
+      document.getElementById("resEmpty").classList.add("hidden");
+      document.getElementById("resBlock").classList.remove("hidden");
+
+      const profileLabel = document.querySelector(`#profile option[value="${data.profileId}"]`)?.textContent || data.profileId;
+      const goalLabel = document.querySelector(`#goal option[value="${data.goalId}"]`)?.textContent || data.goalId;
+
+      const subtitle = `${profileLabel} • ${goalLabel} • ${t("loadStrategy")}: ${data.strategy.toUpperCase()}`;
+      document.getElementById("resSubtitle").textContent = subtitle;
+
+      document.getElementById("res1rm").textContent = `${fmtKg(data.e1rmChosen)} kg`;
+      document.getElementById("res1rmSub").textContent =
+        `${t("formulaEpley")}: ${fmtKg(data.e1rm.epley)}  |  ${t("formulaBrzycki")}: ${fmtKg(data.e1rm.brzycki)}  |  ${t("formulaLombardi")}: ${fmtKg(data.e1rm.lombardi)}  (${t("range")}: ${fmtKg(data.e1rm.min)}–${fmtKg(data.e1rm.max)})`;
+
+      document.getElementById("rxLoad").textContent = t("rxLoadText")(fmtKg(data.rx.loadMin), fmtKg(data.rx.loadMax));
+      document.getElementById("rxPercent").textContent = `${data.rx.pctMin}–${data.rx.pctMax}% 1RM`;
+      document.getElementById("rxSR").textContent = t("setsRepsText")(data.rx.goal.sets, data.rx.goal.reps);
+      document.getElementById("rxTempo").textContent = t("tempoText")(data.rx.goal.tempo);
+      // choose a rest midpoint as display
+      const rMid = Math.round((data.rx.goal.rest[0]+data.rx.goal.rest[1])/2);
+      document.getElementById("rxRest").textContent = t("rxRestText")(rMid);
+      document.getElementById("rxRestHint").textContent = `${data.rx.goal.rest[0]}–${data.rx.goal.rest[1]} s`;
+
+      const progTxt = (typeof data.rx.goal.prog === "string")
+        ? data.rx.goal.prog
+        : (data.rx.goal.prog[LANG] || data.rx.goal.prog.fr);
+      document.getElementById("rxProg").textContent = progTxt;
+      document.getElementById("rxProgHint").textContent = data.rx.goal.progHint[LANG] || data.rx.goal.progHint.fr;
+
+      const clinicalBox = document.getElementById("clinicalBox");
+      clinicalBox.className = "alert " + (data.rx.clinicalType || "note");
+      clinicalBox.textContent = data.rx.clinical || "";
+
+      // microcycle disclaimer
+      const microEl = document.getElementById("microDisclaimer");
+      if(data.rx.micro){
+        microEl.textContent = (LANG==="fr")
+          ? "Micro‑cycle Achille (HSR simplifié) proposé ci‑dessous (à adapter)."
+          : (LANG==="es")
+            ? "Microciclo Aquiles (HSR simplificado) propuesto abajo (ajustar)."
+            : "Achilles microcycle (simplified HSR) proposed below (adapt as needed).";
+      }else{
+        microEl.textContent = (LANG==="fr")
+          ? "⚠️ Outil d’aide à la décision : adapte selon ton examen clinique."
+          : (LANG==="es")
+            ? "⚠️ Herramienta de apoyo: adapta según tu evaluación clínica."
+            : "⚠️ Decision-support tool: adapt to your clinical assessment.";
+      }
+
+      // formula details + optional microcycle
+      const fd = [];
+      fd.push(`${t("formulaEpley")}: 1RM = W × (1 + reps/30)`);
+      fd.push(`${t("formulaBrzycki")}: 1RM = W ÷ (1.0278 − 0.0278×reps)`);
+      fd.push(`${t("formulaLombardi")}: 1RM = W × reps^0.10`);
+      fd.push("");
+      fd.push(`${t("est1RM")}: ${fmtKg(data.e1rmChosen)} kg (${t("strategyAvg")}/${t("strategyMin")}/${t("strategyMax")} selon sélection)`);
+      if(data.rx.micro){
+        fd.push("");
+        fd.push(LANG==="fr" ? "HSR simplifié (Achille) — exemple 4 semaines :" :
+               LANG==="es" ? "HSR simplificado (Aquiles) — ejemplo 4 semanas:" :
+               "Simplified HSR (Achilles) — 4-week example:");
+        data.rx.micro.forEach(w=>{
+          const load = fmtKg(roundToStep(data.e1rmChosen * w.pct, Number(document.getElementById("roundTo").value||0.5)));
+          fd.push(`• W${w.week}: ${w.sets}×${w.reps} @ ~${Math.round(w.pct*100)}% e1RM (~${load} kg) | tempo ${w.tempo} | rest ${w.rest}s`);
+        });
+      }
+      document.getElementById("formulaDetails").textContent = fd.join("\n");
+
+      // enable buttons
+      document.getElementById("btnAddLog").disabled = false;
+      document.getElementById("btnReport").disabled = false;
+      document.getElementById("btnCopy").disabled = false;
+
+      // set timer recommendation based on goal
+      updateTimerRecommendation();
+    }
+
+    // ==========
+    //  COPY
+    // ==========
+    async function copySummary(){
+      if(!APP.last) return;
+      const d = APP.last;
+      const profileLabel = document.querySelector(`#profile option[value="${d.profileId}"]`)?.textContent || d.profileId;
+      const goalLabel = document.querySelector(`#goal option[value="${d.goalId}"]`)?.textContent || d.goalId;
+      const ex = d.exercise || t("reportNotProvided");
+      const pain = isFinite(d.pain) ? d.pain : t("reportNotProvided");
+      const rpe = isFinite(d.rpe) ? d.rpe : t("reportNotProvided");
+
+      const text = `${t("reportCopyTitle")} — ${d.date}
+${t("reportExercise")}: ${ex}
+${t("reportMetaProfile")}: ${profileLabel}
+${t("reportMetaGoal")}: ${goalLabel}
+${t("reportInputSet")}: ${d.load} kg × ${d.reps}
+${t("reportE1rmAvg")}: ${fmtKg(d.e1rm.avg)} kg (${t("range")}: ${fmtKg(d.e1rm.min)}–${fmtKg(d.e1rm.max)})
+Prescription: ${fmtKg(d.rx.loadMin)}–${fmtKg(d.rx.loadMax)} kg (${d.rx.pctMin}–${d.rx.pctMax}%1RM), ${d.rx.goal.sets}×${d.rx.goal.reps}, rest ${d.rx.goal.rest[0]}–${d.rx.goal.rest[1]}s, tempo ${d.rx.goal.tempo}
+${t("reportPain")}: ${pain} | ${t("reportRpe")}: ${rpe}
+${t("profileNote")}: ${d.notes || t("reportNotProvided")}
+`;
+      try{
+        await navigator.clipboard.writeText(text);
+        toast(t("copied"));
+      }catch(e){
+        alert(text);
+      }
+    }
+
+    function toast(msg){
+      const el = document.getElementById("lastSaved");
+      const old = el.textContent;
+      el.textContent = msg;
+      setTimeout(()=>{ el.textContent = old; }, 1200);
+    }
+
+    // ==========
+    //  LOG (localStorage)
+    // ==========
+    function getLog(){
+      try{ return JSON.parse(localStorage.getItem("fs_log") || "[]"); }
+      catch(e){ return []; }
+    }
+    function setLog(arr){
+      localStorage.setItem("fs_log", JSON.stringify(arr));
+    }
+    function addToLog(){
+      if(!APP.last) return;
+      const arr = getLog();
+      // keep minimal fields
+      arr.push({
+        id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now())+Math.random(),
+        date: APP.last.date,
+        exercise: APP.last.exercise,
+        goalId: APP.last.goalId,
+        profileId: APP.last.profileId,
+        load: APP.last.load,
+        reps: APP.last.reps,
+        e1rm: APP.last.e1rmChosen
+      });
+      setLog(arr);
+      renderLog();
+      drawChart();
+      toast("✅");
+    }
+    function renderLog(){
+      const body = document.getElementById("logBody");
+      if(!body) return;
+      const arr = getLog();
+      body.innerHTML = "";
+      if(arr.length===0){
+        const tr=document.createElement("tr");
+        const td=document.createElement("td");
+        td.colSpan=6;
+        td.className="mini";
+        td.textContent = t("noData");
+        tr.appendChild(td);
+        body.appendChild(tr);
+        return;
+      }
+      arr.slice().reverse().forEach(item=>{
+        const tr=document.createElement("tr");
+        const goalLabel = t("goal_"+item.goalId) || item.goalId;
+        const ex = item.exercise || "—";
+        tr.innerHTML = `
+          <td>${item.date}</td>
+          <td>${escapeHtml(ex)}</td>
+          <td>${escapeHtml(goalLabel)}</td>
+          <td>${item.load} kg × ${item.reps}</td>
+          <td>${fmtKg(item.e1rm)} kg</td>
+          <td>
+            <div class="actions">
+              <button class="iconBtn" data-act="load">↩︎</button>
+              <button class="iconBtn" data-act="del">🗑</button>
+            </div>
+          </td>
+        `;
+        tr.querySelector('[data-act="load"]').onclick = ()=> loadFromLog(item);
+        tr.querySelector('[data-act="del"]').onclick = ()=> deleteFromLog(item.id);
+        body.appendChild(tr);
+      });
+
+      const note = document.getElementById("chartNote");
+      if(note){
+        note.textContent = (LANG==="fr")
+          ? "Astuce : clique ↩︎ pour recharger une entrée dans l’outil."
+          : (LANG==="es")
+            ? "Consejo: pulsa ↩︎ para recargar una entrada en la herramienta."
+            : "Tip: click ↩︎ to load an entry back into the tool.";
+      }
+    }
+    function deleteFromLog(id){
+      const arr = getLog().filter(x=>x.id!==id);
+      setLog(arr);
+      renderLog();
+      drawChart();
+    }
+    function loadFromLog(item){
+      // switch to tool tab
+      showTab("tool");
+      document.getElementById("exName").value = item.exercise || "";
+      document.getElementById("profile").value = item.profileId || "general";
+      buildSelects();
+      document.getElementById("goal").value = item.goalId || "strength";
+      document.getElementById("loadKg").value = item.load;
+      document.getElementById("reps").value = item.reps;
+      // clear optional fields
+      document.getElementById("pain").value = "";
+      document.getElementById("rpe").value = "";
+      document.getElementById("notes").value = "";
+      calculate();
+    }
+    function exportCSV(){
+      const arr = getLog();
+      if(arr.length===0){ alert(t("noData")); return; }
+      const header = ["date","exercise","goal","profile","load_kg","reps","e1rm_kg"];
+      const rows = arr.map(x=>[
+        x.date,
+        (x.exercise||"").replaceAll('"','""'),
+        x.goalId,
+        x.profileId,
+        x.load,
+        x.reps,
+        fmtKg(x.e1rm)
+      ]);
+      const csv = [header.join(","), ...rows.map(r=>r.map(v=>`"${v}"`).join(","))].join("\n");
+      const blob = new Blob([csv], {type:"text/csv;charset=utf-8;"});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href=url;
+      a.download = "fisiostrength_log.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+    function clearLog(){
+      if(!confirm(t("confirmClear"))) return;
+      setLog([]);
+      renderLog();
+      drawChart();
+      alert(t("cleared"));
+    }
+
+    function escapeHtml(str){
+      return (str||"").replace(/[&<>"']/g, m => ({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+      }[m]));
+    }
+
+    // ==========
+    //  CHART (simple SVG)
+    // ==========
+    function drawChart(){
+      const el = document.getElementById("chart");
+      if(!el) return;
+      const arr = getLog().slice().sort((a,b)=> a.date.localeCompare(b.date));
+      if(arr.length < 2){
+        el.innerHTML = `<div style="padding:14px;" class="mini">${t("noData")}</div>`;
+        return;
+      }
+      const W = el.clientWidth || 600;
+      const H = el.clientHeight || 180;
+      const pad = 18;
+      const vals = arr.map(x=>x.e1rm);
+      const min = Math.min(...vals);
+      const max = Math.max(...vals);
+      const span = (max - min) || 1;
+
+      const x = i => pad + (i/(arr.length-1)) * (W - pad*2);
+      const y = v => (H - pad) - ((v - min)/span) * (H - pad*2);
+
+      const points = arr.map((d,i)=> `${x(i)},${y(d.e1rm)}`).join(" ");
+      const last = arr[arr.length-1].e1rm;
+
+      el.innerHTML = `
+        <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-label="e1RM chart">
+          <polyline points="${points}" fill="none" stroke="rgba(14,165,233,.9)" stroke-width="2.5" />
+          ${arr.map((d,i)=>`<circle cx="${x(i)}" cy="${y(d.e1rm)}" r="3.5" fill="rgba(20,184,166,.9)" />`).join("")}
+          <text x="${pad}" y="${pad}" font-size="11" fill="rgba(71,85,105,.95)">min ${fmtKg(min)} kg</text>
+          <text x="${pad}" y="${H-6}" font-size="11" fill="rgba(71,85,105,.95)">max ${fmtKg(max)} kg • last ${fmtKg(last)} kg</text>
+        </svg>
+      `;
+    }
+
+    // ==========
+    //  PATIENT TIPS
+    // ==========
+    function renderPatientTips(){
+      const el = document.getElementById("patientTips");
+      if(!el) return;
+      const profileId = document.getElementById("profile")?.value || "general";
+      let msg = "";
+      if(profileId==="knee_oa"){
+        msg = (LANG==="fr")
+          ? "• Renforcement membres inférieurs + activité aérobie selon tolérance.\n• Adapter amplitude/charge.\n• Objectif : fonction (escaliers, lever de chaise)."
+          : (LANG==="es")
+            ? "• Fortalecimiento de MMII + actividad aeróbica según tolerancia.\n• Ajustar rango/carga.\n• Objetivo: función (escaleras, levantarse)."
+            : "• Lower-limb strengthening + aerobic activity as tolerated.\n• Adjust range/load.\n• Target function (stairs, sit-to-stand).";
+      } else if(profileId==="achilles"){
+        msg = (LANG==="fr")
+          ? "• Charge progressive (HSR / excentriques).\n• Douleur tolérable ≤5/10 et pas d’aggravation à 24h.\n• Progression graduée vers sauts/course."
+          : (LANG==="es")
+            ? "• Carga progresiva (HSR / excéntricos).\n• Dolor tolerable ≤5/10 y sin empeorar a 24h.\n• Progresión hacia saltos/carrera."
+            : "• Progressive loading (HSR / eccentrics).\n• Tolerable pain ≤5/10 and no 24h flare.\n• Gradual progression to plyometrics/running.";
+      } else if(profileId==="lbp"){
+        msg = (LANG==="fr")
+          ? "• Approche graduée : bouger régulièrement, doser la charge.\n• Prioriser exposition progressive, pas l’évitement.\n• Variantes tolérables + technique."
+          : (LANG==="es")
+            ? "• Enfoque gradual: moverse con regularidad, dosificar carga.\n• Priorizar exposición progresiva, no evitación.\n• Variantes tolerables + técnica."
+            : "• Graded approach: move regularly, dose load.\n• Prioritize progressive exposure, not avoidance.\n• Tolerable variants + technique.";
+      } else if(profileId==="rotator"){
+        msg = (LANG==="fr")
+          ? "• Rééducation active orientée tâches (exercices + éducation).\n• Ajuster dose (FITT) et progression.\n• Travail scapulaire + rotateurs."
+          : (LANG==="es")
+            ? "• Rehabilitación activa orientada a tareas (ejercicio + educación).\n• Ajustar dosis (FITT) y progresión.\n• Trabajo escapular + rotadores."
+            : "• Active, task-oriented rehab (exercise + education).\n• Adjust dose (FITT) and progression.\n• Scapular + rotator strengthening.";
+      } else {
+        msg = (LANG==="fr")
+          ? "• Garde la saisie minimale : charge + reps.\n• Utilise la douleur/RPE pour ajuster.\n• Progression : +2–10% quand la marge est claire."
+          : (LANG==="es")
+            ? "• Mantén la entrada mínima: carga + reps.\n• Usa dolor/RPE para ajustar.\n• Progresión: +2–10% cuando haya margen."
+            : "• Keep it minimal: load + reps.\n• Use pain/RPE to adjust.\n• Progression: +2–10% when you have clear margin.";
+      }
+      el.textContent = msg;
+    }
+
+    // ==========
+    //  LIBRARY
+    // ==========
+    function buildLibraryFilter(){
+      const sel = document.getElementById("libFilter");
+      if(!sel) return;
+      const current = sel.value || "all";
+      sel.innerHTML = "";
+      const optAll = document.createElement("option");
+      optAll.value="all";
+      optAll.textContent = t("libAll");
+      sel.appendChild(optAll);
+      PATTERNS.forEach(p=>{
+        const opt=document.createElement("option");
+        opt.value=p.id;
+        opt.textContent = p.name[LANG] || p.name.fr;
+        sel.appendChild(opt);
+      });
+      sel.value = current;
+    }
+
+    function renderLibrary(){
+      const grid = document.getElementById("patternGrid");
+      if(!grid) return;
+      const q = (document.getElementById("libSearch")?.value || "").trim().toLowerCase();
+      const f = document.getElementById("libFilter")?.value || "all";
+
+      let patterns = PATTERNS.slice();
+      if(f!=="all") patterns = patterns.filter(p=>p.id===f);
+
+      const matches = [];
+      patterns.forEach(p=>{
+        const ex = p.exercises.filter(e=>{
+          const name = (e.name[LANG] || e.name.fr || "").toLowerCase();
+          return !q || name.includes(q) || (p.name[LANG]||p.name.fr).toLowerCase().includes(q);
+        });
+        if(ex.length>0){
+          matches.push({...p, exercises: ex});
+        }
+      });
+
+      document.getElementById("libCount").textContent = `${matches.length} / ${PATTERNS.length}`;
+
+      grid.innerHTML = "";
+      matches.forEach(p=>{
+        const card=document.createElement("div");
+        card.className="patternCard";
+        card.innerHTML = `
+          <h3>${escapeHtml(p.name[LANG] || p.name.fr)}</h3>
+          <p class="desc">${escapeHtml(p.desc[LANG] || p.desc.fr)}</p>
+          <div class="exList">
+            ${p.exercises.map(e=>{
+              const nm = e.name[LANG] || e.name.fr;
+              const link = youtubeSearchUrl(nm);
+              const tags = e.tags || "";
+              return `
+                <div class="ex">
+                  <div class="left">
+                    <div class="name">${escapeHtml(nm)}</div>
+                    <div class="tags">${escapeHtml(tags)}</div>
+                  </div>
+                  <a class="video" href="${link}" target="_blank" rel="noopener">${t("video")}</a>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      if(matches.length===0){
+        grid.innerHTML = `<div class="mini">${t("noData")}</div>`;
+      }
+    }
+
+    // ==========
+    //  BIBLIOGRAPHY
+    // ==========
+    function buildBib(){
+      const el = document.getElementById("bibList");
+      if(!el) return;
+      // Carefully chosen primary/high-evidence sources used in the tool
+      const items = [
+        {
+          txt: "American College of Sports Medicine (ACSM). Progression Models in Resistance Training for Healthy Adults. Med Sci Sports Exerc. 2009;41(3):687–708. doi:10.1249/MSS.0b013e3181915670.",
+          url: "https://www.sportgeneeskunde.com/wp-content/uploads/ACSM-Position-Stand-Progression-Models-in-Resistance-Training-for-Healthy-Adults.pdf"
+        },
+        {
+          txt: "Schoenfeld BJ, Grgic J, Ogborn D, Krieger JW. Strength and hypertrophy adaptations between low- vs. high-load resistance training: a systematic review and meta-analysis. J Strength Cond Res. 2017;31(12):3508–3523. PMID:28834797. doi:10.1519/JSC.0000000000002200.",
+          url: "https://europepmc.org/abstract/MED/28834797"
+        },
+        {
+          txt: "Grgic J, Schoenfeld BJ, Orazem J, Sabol F. Effects of resistance training performed to repetition failure or non-failure on muscular strength and hypertrophy: systematic review and meta-analysis. J Sport Health Sci. 2021. doi:10.1016/j.jshs.2021.01.007.",
+          url: "https://www.sciencedirect.com/science/article/pii/S2095254621000077"
+        },
+        {
+          txt: "Brzycki M. Strength testing: Predicting a one-rep max from reps-to-fatigue. Journal of Physical Education, Recreation & Dance. 1993.",
+          url: "https://brzycki.scholar.princeton.edu/publications/strength-testing-%E2%80%93-predicting-one-rep-max-reps-fatigue"
+        },
+        {
+          txt: "LeSuer DA, McCormick JH, Mayhew JL, Wasserstein RL, Arnold MD. The Accuracy of Prediction Equations for Estimating 1-RM Performance in the Bench Press, Squat, and Deadlift. J Strength Cond Res. 1997;11(4):211–213.",
+          url: "https://journals.lww.com/nsca-jscr/Pages/toc.aspx?issue=11000&year=1997"
+        },
+        {
+          txt: "NSCA. Training Load Chart (estimated 1RM from reps).",
+          url: "https://www.nsca.com/contentassets/61d813865e264c6e852cadfe247eae52/nsca_training_load_chart.pdf"
+        },
+        {
+          txt: "JOSPT / AOPT. Midportion Achilles Tendinopathy Clinical Practice Guideline (Revision 2024). doi:10.2519/jospt.2024.0302.",
+          url: "https://www.jospt.org/doi/10.2519/jospt.2024.0302"
+        },
+        {
+          txt: "Beyer R, et al. Heavy Slow Resistance Versus Eccentric Training as Treatment for Achilles Tendinopathy: a randomized controlled trial. Am J Sports Med. 2015;43(7):1704–1711. doi:10.1177/0363546515584760.",
+          url: "https://europepmc.org/article/MED/26018970"
+        },
+        {
+          txt: "Silbernagel KG, Thomeé R, Eriksson BI, Karlsson J. Continued sports activity, using a pain-monitoring model, during rehabilitation in patients with Achilles tendinopathy: a randomized controlled study. Am J Sports Med. 2007;35(6):897–906. PMID:17307888.",
+          url: "https://europepmc.org/article/MED/17307888"
+        },
+        {
+          txt: "AAOS. Management of Osteoarthritis of the Knee (Non-Arthroplasty) Clinical Practice Guideline (3rd ed.). 2021.",
+          url: "https://www.aaos.org/globalassets/quality-and-practice-resources/osteoarthritis-of-the-knee/oak3cpg.pdf"
+        },
+        {
+          txt: "Cochrane. Exercise for treatment of chronic low back pain (CD009790).",
+          url: "https://www.cochrane.org/evidence/CD009790_exercise-treatment-chronic-low-back-pain"
+        },
+        {
+          txt: "APTA / Academy of Orthopaedic Physical Therapy. Rotator Cuff Tendinopathy: Diagnosis, Non-surgical Medical Care and Rehabilitation (CPG+). 2025.",
+          url: "https://www.apta.org/patient-care/evidence-based-practice-resources/cpgs/CPG_Rotator_Cuff_Tendinopathy_Diagnosis_Non-surgical_Medical_Care_Rehabilitation"
+        },
+        {
+          txt: "JOSPT. The Efficacy of Exercise Therapy for Rotator Cuff–Related Shoulder Pain According to the FITT Principle: systematic review with meta-analyses. 2024. doi:10.2519/jospt.2024.12453.",
+          url: "https://www.jospt.org/doi/10.2519/jospt.2024.12453"
+        }
+      ];
+
+      el.innerHTML = items.map(it => `<li>${escapeHtml(it.txt)} <a href="${it.url}" target="_blank" rel="noopener">[${t("linkLabel")}]</a></li>`).join("");
+    }
+
+    // ==========
+    //  REPORT MODAL
+    // ==========
+    function openReport(){
+      if(!APP.last) return;
+      document.getElementById("modalBack").style.display = "flex";
+      // restore patient fields
+      document.getElementById("patientName").value = localStorage.getItem("fs_patientName") || "";
+      document.getElementById("patientId").value = localStorage.getItem("fs_patientId") || "";
+      renderReportArea();
+    }
+    function closeReport(){
+      document.getElementById("modalBack").style.display = "none";
+    }
+    function renderReportArea(){
+      if(!APP.last) return;
+      const name = (document.getElementById("patientName").value || "").trim();
+      const pid = (document.getElementById("patientId").value || "").trim();
+      localStorage.setItem("fs_patientName", name);
+      localStorage.setItem("fs_patientId", pid);
+
+      const d = APP.last;
+      const profileLabel = document.querySelector(`#profile option[value="${d.profileId}"]`)?.textContent || d.profileId;
+      const goalLabel = document.querySelector(`#goal option[value="${d.goalId}"]`)?.textContent || d.goalId;
+      const ex = d.exercise || t("reportNotProvided");
+      const pain = isFinite(d.pain) ? d.pain : t("reportNotProvided");
+      const rpe = isFinite(d.rpe) ? d.rpe : t("reportNotProvided");
+      const note = d.notes || t("reportNotProvided");
+
+      const rxLine = `${fmtKg(d.rx.loadMin)}–${fmtKg(d.rx.loadMax)} kg (${d.rx.pctMin}–${d.rx.pctMax}%1RM), ${d.rx.goal.sets}×${d.rx.goal.reps}, rest ${d.rx.goal.rest[0]}–${d.rx.goal.rest[1]}s, tempo ${d.rx.goal.tempo}`;
+
+      let microHtml = "";
+      if(d.rx.micro){
+        microHtml = `
+          <div class="section">
+            <h4>${LANG==="fr" ? "Micro‑cycle Achille (HSR simplifié)" : (LANG==="es" ? "Microciclo Aquiles (HSR simplificado)" : "Achilles microcycle (simplified HSR)")}</h4>
+            <table>
+              <thead>
+                <tr>
+                  <th>${LANG==="fr" ? "Semaine" : (LANG==="es" ? "Semana" : "Week")}</th>
+                  <th>${LANG==="fr" ? "Séries×reps" : (LANG==="es" ? "Series×reps" : "Sets×reps")}</th>
+                  <th>${LANG==="fr" ? "% e1RM" : (LANG==="es" ? "% e1RM" : "% e1RM")}</th>
+                  <th>${LANG==="fr" ? "Charge approx." : (LANG==="es" ? "Carga aprox." : "Approx load")}</th>
+                  <th>${LANG==="fr" ? "Tempo" : "Tempo"}</th>
+                  <th>${LANG==="fr" ? "Repos (s)" : (LANG==="es" ? "Descanso (s)" : "Rest (s)")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${d.rx.micro.map(w=>{
+                  const load = fmtKg(roundToStep(d.e1rmChosen * w.pct, Number(document.getElementById("roundTo").value||0.5)));
+                  return `<tr>
+                    <td>W${w.week}</td>
+                    <td>${w.sets}×${w.reps}</td>
+                    <td>${Math.round(w.pct*100)}%</td>
+                    <td>~${load} kg</td>
+                    <td>${w.tempo}</td>
+                    <td>${w.rest}</td>
+                  </tr>`;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      const html = `
+        <h4>${t("reportH")}</h4>
+        <div class="meta">
+          <span><b>${t("reportMetaDate")}:</b> ${d.date}</span>
+          <span><b>${t("reportPatient")}:</b> ${escapeHtml(name || t("reportNotProvided"))}</span>
+          <span><b>${t("reportPatientId")}:</b> ${escapeHtml(pid || t("reportNotProvided"))}</span>
+        </div>
+
+        <div class="section">
+          <h4>${t("reportSectionResults")}</h4>
+          <ul>
+            <li><b>${t("reportExercise")}:</b> ${escapeHtml(ex)}</li>
+            <li><b>${t("reportMetaProfile")}:</b> ${escapeHtml(profileLabel)}</li>
+            <li><b>${t("reportMetaGoal")}:</b> ${escapeHtml(goalLabel)}</li>
+            <li><b>${t("reportInputSet")}:</b> ${d.load} kg × ${d.reps}</li>
+            <li><b>${t("reportE1rmAvg")}:</b> ${fmtKg(d.e1rm.avg)} kg</li>
+            <li><b>${t("reportE1rmRange")}:</b> ${fmtKg(d.e1rm.min)}–${fmtKg(d.e1rm.max)} kg</li>
+            <li><b>${t("reportPain")}:</b> ${escapeHtml(String(pain))} • <b>${t("reportRpe")}:</b> ${escapeHtml(String(rpe))}</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h4>${t("reportSectionRx")}</h4>
+          <ul>
+            <li>${escapeHtml(rxLine)}</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h4>${t("reportSectionNotes")}</h4>
+          <ul>
+            <li>${escapeHtml(note)}</li>
+            <li>${escapeHtml(d.rx.clinical || "")}</li>
+          </ul>
+        </div>
+
+        ${microHtml}
+      `;
+
+      document.getElementById("reportArea").innerHTML = html;
+    }
+
+    async function copyReportText(){
+      if(!APP.last) return;
+      const name = (document.getElementById("patientName").value || "").trim();
+      const pid = (document.getElementById("patientId").value || "").trim();
+      const d = APP.last;
+      const profileLabel = document.querySelector(`#profile option[value="${d.profileId}"]`)?.textContent || d.profileId;
+      const goalLabel = document.querySelector(`#goal option[value="${d.goalId}"]`)?.textContent || d.goalId;
+      const ex = d.exercise || t("reportNotProvided");
+      const pain = isFinite(d.pain) ? d.pain : t("reportNotProvided");
+      const rpe = isFinite(d.rpe) ? d.rpe : t("reportNotProvided");
+      const note = d.notes || t("reportNotProvided");
+
+      const rxLine = `${fmtKg(d.rx.loadMin)}–${fmtKg(d.rx.loadMax)} kg (${d.rx.pctMin}–${d.rx.pctMax}%1RM), ${d.rx.goal.sets}×${d.rx.goal.reps}, rest ${d.rx.goal.rest[0]}–${d.rx.goal.rest[1]}s, tempo ${d.rx.goal.tempo}`;
+
+      const txt = `${t("reportH")} — ${d.date}
+${t("reportPatient")}: ${name || t("reportNotProvided")} | ${t("reportPatientId")}: ${pid || t("reportNotProvided")}
+${t("reportExercise")}: ${ex}
+${t("reportMetaProfile")}: ${profileLabel}
+${t("reportMetaGoal")}: ${goalLabel}
+${t("reportInputSet")}: ${d.load} kg × ${d.reps}
+${t("reportE1rmAvg")}: ${fmtKg(d.e1rm.avg)} kg (${t("reportE1rmRange")}: ${fmtKg(d.e1rm.min)}–${fmtKg(d.e1rm.max)})
+Prescription: ${rxLine}
+${t("reportPain")}: ${pain} | ${t("reportRpe")}: ${rpe}
+${t("reportSectionNotes")}: ${note}
+${d.rx.clinical || ""}`;
+      try{
+        await navigator.clipboard.writeText(txt);
+        toast(t("copied"));
+      }catch(e){
+        alert(txt);
+      }
+    }
+
+    // ==========
+    //  TABS
+    // ==========
+    function showTab(which){
+      document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active", t.dataset.tab===which));
+      document.getElementById("tab-tool").classList.toggle("hidden", which!=="tool");
+      document.getElementById("tab-patients").classList.toggle("hidden", which!=="patients");
+      document.getElementById("tab-library").classList.toggle("hidden", which!=="library");
+      document.getElementById("tab-sources").classList.toggle("hidden", which!=="sources");
+      if(which==="patients"){ renderLog(); drawChart(); }
+      if(which==="library"){ renderLibrary(); }
+    }
+
+    // ==========
+    //  INIT
+    // ==========
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Wire tabs
+    document.querySelectorAll(".tab").forEach(el=>{
+      el.addEventListener("click", ()=> showTab(el.dataset.tab));
+    });
+
+    // Wire language
+    document.querySelectorAll(".lang button").forEach(btn=>{
+      btn.addEventListener("click", ()=>{
+        LANG = btn.dataset.lang;
+        localStorage.setItem("fs_lang", LANG);
+        applyI18n();
+      });
+    });
+
+    // Wire calculate
+    function resetForm(){
+      document.getElementById("exName").value = "";
+      document.getElementById("loadKg").value = "";
+      document.getElementById("reps").value = "";
+      document.getElementById("pain").value = "";
+      document.getElementById("rpe").value = "";
+      document.getElementById("notes").value = "";
+      APP.last = null;
+      document.getElementById("resEmpty").classList.remove("hidden");
+      document.getElementById("resBlock").classList.add("hidden");
+      document.getElementById("lastSaved").textContent = "";
+    }
+
+    document.getElementById("btnCalc").addEventListener("click", calculate);
+    document.getElementById("btnReset").addEventListener("click", resetForm);
+    document.getElementById("btnAddLog").addEventListener("click", addToLog);
+    document.getElementById("btnCopy").addEventListener("click", copySummary);
+    document.getElementById("btnReport").addEventListener("click", openReport);
+
+    // disable actions until first calc
+    document.getElementById("btnAddLog").disabled = true;
+    document.getElementById("btnReport").disabled = true;
+    document.getElementById("btnCopy").disabled = true;
+
+    // Timer buttons
+    document.getElementById("btnStart").addEventListener("click", startTimer);
+    document.getElementById("btnPause").addEventListener("click", pauseTimer);
+    document.getElementById("btnResetTimer").addEventListener("click", resetTimer);
+    document.querySelectorAll(".chip").forEach(ch=>{
+      ch.addEventListener("click", ()=> setTimer(Number(ch.dataset.seconds)));
+    });
+
+    // Library search
+    document.getElementById("libSearch").addEventListener("input", renderLibrary);
+    document.getElementById("libFilter").addEventListener("change", renderLibrary);
+
+    // Report modal events
+    document.getElementById("btnClose").addEventListener("click", closeReport);
+    document.getElementById("modalBack").addEventListener("click", (e)=>{ if(e.target.id==="modalBack") closeReport(); });
+    document.getElementById("btnPrint").addEventListener("click", ()=> window.print());
+    document.getElementById("btnCopyText").addEventListener("click", copyReportText);
+    document.getElementById("patientName").addEventListener("input", renderReportArea);
+    document.getElementById("patientId").addEventListener("input", renderReportArea);
+
+    document.getElementById("btnExport").addEventListener("click", exportCSV);
+    document.getElementById("btnClear").addEventListener("click", clearLog);
+
+    // Restore last calc if exists
+    try{
+      const last = JSON.parse(localStorage.getItem("fs_last") || "null");
+      if(last && last.load && last.reps){
+        document.getElementById("exName").value = last.exercise || "";
+        document.getElementById("profile").value = last.profileId || "general";
+        // build selects first
+      }
+    }catch(e){}
+
+    // Apply translations + build everything
+    applyI18n();
+
+    // After selects exist, restore last calc cleanly
+    try{
+      const last = JSON.parse(localStorage.getItem("fs_last") || "null");
+      if(last && last.load && last.reps){
+        document.getElementById("exName").value = last.exercise || "";
+        document.getElementById("profile").value = last.profileId || "general";
+        buildSelects();
+        document.getElementById("goal").value = last.goalId || document.getElementById("goal").value;
+        document.getElementById("loadKg").value = last.load;
+        document.getElementById("reps").value = last.reps;
+        document.getElementById("pain").value = isFinite(last.pain) ? last.pain : "";
+        document.getElementById("rpe").value = isFinite(last.rpe) ? last.rpe : "";
+        document.getElementById("notes").value = last.notes || "";
+        document.getElementById("strategy").value = last.strategy || "avg";
+        calculate();
+      }
+    }catch(e){}
+  </script>
+</body>
+</html>
